@@ -189,6 +189,7 @@
       "blocks": {
         "row_1": {
           "type": "row",
+          "disabled": true,
           "settings": {
             "us": "Made to your measurements, at no extra cost",
             "them": "Customisation charged as an extra"
