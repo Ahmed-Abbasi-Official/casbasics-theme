@@ -339,6 +339,7 @@
         },
         "q_9": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "How do I make sure my abaya fits?",
             "answer": "<p>Made-to-measure abayas are tailored according to your preferred measurements. We offer standard sizes from <strong>XS to 3XL</strong> in different lengths. If you need help with sizing or any adjustment after delivery, our team is happy to assist.</p>"
