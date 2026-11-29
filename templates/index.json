@@ -2225,6 +2225,7 @@
         },
         "item_faq_3": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "Can I receive a ready-to-wear abaya within 1-2 days?",
             "answer": "<p>Yes, ready-to-wear abayas are processed within 1-2 days. Please note ready-to-wear products are under the READY TO WEAR (RTW) tab on the website and are labelled with \"C-RTW\" in their product names.</p>"
@@ -2234,7 +2235,7 @@
           "type": "item",
           "settings": {
             "question": "How long will it take to deliver my order?",
-            "answer": "<p>Custom orders require 10–12 BUSINESS days (Saturdays and Sundays are not included in duration).<br/><br/>If 12 business days have passed and you haven't received your order yet please send us a WhatsApp or drop us an email at info@casbasics.com with your Full Name and Contact Number.<br/><br/>Our team members will reach out within 24 hours.</p>"
+            "answer": "<p>Custom orders require <strong>1–2 BUSINESS days</strong> for delivery across the UAE. If 2 business days have passed and you haven't received your order yet, please send us a WhatsApp message or email us at <a href=\"mailto:saifabayadubai@gmail.com\"><strong>saifabayadubai@gmail.com</strong></a> with your Full Name and Contact Number. Our team will get back to you within 24 hours.</p>"
           }
         },
         "item_faq_7": {
