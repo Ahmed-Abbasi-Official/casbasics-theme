@@ -423,17 +423,6 @@
         "padding_top": 20,
         "padding_bottom": 56
       }
-    },
-    "product_reviews": {
-      "type": "product-reviews",
-      "settings": {
-        "heading": "Customer Reviews",
-        "scroll_offset": 92,
-        "background_color": "#f0eee9",
-        "text_color": "#0b0b0b",
-        "padding_top": 48,
-        "padding_bottom": 60
-      }
     }
   },
   "order": [
@@ -442,7 +431,6 @@
     "text_loved",
     "video_reviews",
     "comparison",
-    "product_reviews",
     "related",
     "faq",
     "icons"

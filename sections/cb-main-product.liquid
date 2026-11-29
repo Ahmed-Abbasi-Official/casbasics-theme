@@ -160,21 +160,8 @@
                 {{- current_variant.compare_at_price | money -}}
               </s>
               {%- if section.settings.trust_text != blank -%}
-                {%- liquid
-                  assign pdp_rating_obj = product.metafields.reviews.rating.value
-                  assign pdp_rating_val = pdp_rating_obj.rating | plus: 0
-                  assign pdp_rating_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
-                -%}
-                <a
-                  class="cb-pdp__trust"
-                  href="#product-reviews"
-                  onclick="var t=document.getElementById('product-reviews');if(t){event.preventDefault();t.scrollIntoView({behavior:'smooth'});}"
-                >
+                <a class="cb-pdp__trust" href="{{ section.settings.trust_link | default: '#' }}">
                   <span class="cb-pdp__trust-stars" aria-hidden="true">★★★★★</span>
-                  {%- if pdp_rating_count > 0 -%}
-                    <span class="cb-pdp__trust-score">{{ pdp_rating_val | round: 1 }} ({{ pdp_rating_count }})</span>
-                    <span aria-hidden="true">·</span>
-                  {%- endif -%}
                   <span>{{ section.settings.trust_text }}</span>
                 </a>
               {%- endif -%}
