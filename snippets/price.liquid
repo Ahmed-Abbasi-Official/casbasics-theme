@@ -88,32 +88,12 @@
       <bdi>{{ price_min }} - {{ price_max }}</bdi>
     </span>
   {% else %}
-    {% comment %} Standard pricing display: render only the active branch (regular or sale) {% endcomment %}
-    {% if show_compare_price %}
-      {% if show_sale_price_first %}
-        <span class="price-item__group price">
-          <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
-        </span>
-        <span class="price-item__group price-item--regular compare-at-price">
-          <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-          <bdi>{{- compare_at_price -}}</bdi>
-        </span>
-      {% else %}
-        <span class="price-item__group price-item--regular compare-at-price">
-          <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-          <bdi>{{- compare_at_price -}}</bdi>
-        </span>
-        <span class="price-item__group price">
-          <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
-        </span>
-      {% endif %}
-    {% else %}
-      <span class="price"
-        ><bdi>{{ price | default: '&nbsp;' }}</bdi></span
-      >
-    {% endif %}
+    {% render 'price-display',
+      variant: selected_variant,
+      product: product_resource,
+      context: 'card',
+      use_currency: use_currency
+    %}
   {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}
     {%- liquid

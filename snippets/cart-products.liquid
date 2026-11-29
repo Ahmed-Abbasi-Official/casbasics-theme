@@ -306,39 +306,7 @@
                   </div>
 
                   <div class="cart-items__unit-price-wrapper">
-                    <div>
-                      {% if item.original_price != item.final_price %}
-                        <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                        <span
-                          ><bdi>{{ item.final_price | money }}</bdi></span
-                        >
-                        <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
-                        <s class="compare-at-price">
-                          {% if item.variant.compare_at_price > item.original_price %}
-                            <bdi>{{ item.variant.compare_at_price | money }}</bdi>
-                          {% else %}
-                            <bdi>{{ item.original_price | money }}</bdi>
-                          {% endif %}
-                        </s>
-                      {% else %}
-                        {% if item.variant.compare_at_price > item.original_price %}
-                          <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                        {% else %}
-                          <span class="visually-hidden">{{ 'content.price' | t }}</span>
-                        {% endif %}
-
-                        <span
-                          ><bdi>{{ item.original_price | money }}</bdi></span
-                        >
-
-                        {% if item.variant.compare_at_price > item.original_price %}
-                          <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
-                          <s class="compare-at-price"
-                            ><bdi>{{ item.variant.compare_at_price | money }}</bdi></s
-                          >
-                        {% endif %}
-                      {% endif %}
-                    </div>
+                    {% render 'price-display', line_item: item, context: 'line_item' %}
                   </div>
                 </td>
                 <td

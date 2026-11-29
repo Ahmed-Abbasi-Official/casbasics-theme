@@ -11312,3 +11312,66 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
     top: 40px;
   }
 }
+
+/* --- Daraz-style Price Display (cards, PDP, cart) --- */
+.cb-price-display {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  max-width: 100%;
+  font-family: var(--font-body--family);
+}
+
+.cb-price-display__original {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6e6e6e;
+  text-decoration: line-through;
+}
+
+.cb-price-display__selling {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0b0b0b;
+}
+
+.cb-price-display--pdp .cb-price-display__original {
+  font-size: 14px;
+}
+
+.cb-price-display--pdp .cb-price-display__selling {
+  font-size: 22px;
+}
+
+.cb-price-display--line_item .cb-price-display__selling {
+  font-size: 14px;
+}
+
+.cb-price-display__badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cb-sale-bg, #5e0f18);
+  color: var(--cb-sale-fg, #ffffff);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 640px) {
+  .cb-price-display--card .cb-price-display__selling {
+    font-size: 14px;
+  }
+
+  .cb-price-display--card .cb-price-display__original {
+    font-size: 12px;
+  }
+
+  .cb-price-display--card .cb-price-display__badge {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+}

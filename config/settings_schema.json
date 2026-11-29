@@ -2256,5 +2256,50 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "Sale / Discount",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Create/update the matching automatic discount in Admin Discounts with the same percentage so cart and checkout match."
+      },
+      {
+        "type": "checkbox",
+        "id": "global_discount_enable",
+        "label": "Enable sitewide discount display",
+        "info": "Create/update the matching automatic discount in Admin Discounts with the same percentage.",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "global_discount_percent",
+        "label": "Global discount percentage",
+        "info": "Used when a product does not have a native compare-at price. Create/update the matching automatic discount in Admin Discounts with the same percentage.",
+        "min": 0,
+        "max": 90,
+        "step": 1,
+        "unit": "%",
+        "default": 30
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_bg",
+        "label": "Discount badge background",
+        "default": "#5e0f18"
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_text",
+        "label": "Discount badge text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "text",
+        "id": "sale_badge_label",
+        "label": "Sale label text (optional)",
+        "info": "Shown next to the percentage, e.g. OFF"
+      }
+    ]
   }
 ]

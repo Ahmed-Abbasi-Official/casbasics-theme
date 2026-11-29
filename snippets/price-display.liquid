@@ -1,0 +1,111 @@
+{%- doc -%}
+  Reusable Daraz-style price display snippet used across product cards, PDP, quick add, and cart.
+  Priority:
+    1) line_item (cart drawer / cart page): uses line_item.original_price & line_item.final_price
+    2) Native Shopify sale (variant.compare_at_price > variant.price)
+    3) Global discount (settings.global_discount_enable & settings.global_discount_percent > 0)
+    4) Regular price
+
+  @param {object} [product] - Product object
+  @param {object} [variant] - Variant object
+  @param {object} [line_item] - Cart line_item object
+  @param {string} [context] - 'card' | 'pdp' | 'line_item'
+  @param {boolean} [use_currency] - Whether to use money_with_currency
+{%- enddoc -%}
+
+{%- liquid
+  assign ctx = context | default: 'card'
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign is_available = true
+  if line_item == blank
+    if v != blank
+      assign is_available = v.available
+    elsif product != blank
+      assign is_available = product.available
+    endif
+  endif
+
+  assign orig_cents = 0
+  assign sell_cents = 0
+  assign pct = 0
+
+  if ctx == 'line_item' and line_item != blank
+    if line_item.original_price > line_item.final_price
+      assign orig_cents = line_item.original_price
+      assign sell_cents = line_item.final_price
+      assign diff = orig_cents | minus: sell_cents
+      assign pct = diff | times: 100.0 | divided_by: orig_cents | round
+    elsif line_item.variant.compare_at_price > line_item.original_price
+      assign orig_cents = line_item.variant.compare_at_price
+      assign sell_cents = line_item.original_price
+      assign diff = orig_cents | minus: sell_cents
+      assign pct = diff | times: 100.0 | divided_by: orig_cents | round
+    else
+      assign sell_cents = line_item.final_price
+    endif
+  else
+    assign base_price = v.price | default: product.price | default: 0
+    assign base_compare = v.compare_at_price | default: 0
+
+    if base_compare > base_price
+      assign orig_cents = base_compare
+      assign sell_cents = base_price
+      assign diff = orig_cents | minus: sell_cents
+      assign pct = diff | times: 100.0 | divided_by: orig_cents | round
+    elsif settings.global_discount_enable and settings.global_discount_percent > 0 and base_price > 0
+      assign pct = settings.global_discount_percent | plus: 0
+      assign orig_cents = base_price
+      assign keep_pct = 100 | minus: pct
+      assign sell_cents = orig_cents | times: keep_pct | divided_by: 100.0 | round
+    else
+      assign sell_cents = base_price
+    endif
+  endif
+
+  if use_currency
+    assign orig_fmt = orig_cents | money_with_currency
+    assign sell_fmt = sell_cents | money_with_currency
+  else
+    assign orig_fmt = orig_cents | money
+    assign sell_fmt = sell_cents | money
+  endif
+
+  assign has_sale = false
+  if orig_cents > sell_cents and pct > 0
+    assign has_sale = true
+  endif
+
+  assign badge_bg = settings.sale_badge_bg | default: '#5e0f18'
+  assign badge_fg = settings.sale_badge_text | default: '#ffffff'
+-%}
+
+<div
+  class="cb-price-display cb-price-display--{{ ctx }}"
+  style="--cb-sale-bg: {{ badge_bg }}; --cb-sale-fg: {{ badge_fg }};"
+>
+  {%- if has_sale -%}
+    <s class="cb-price-display__original"{% if ctx == 'pdp' %} data-compare-price{% endif %}>
+      <span class="visually-hidden">{{ 'content.price_regular' | t | default: 'Regular price' }}&nbsp;</span>
+      <bdi>{{ orig_fmt }}</bdi>
+    </s>
+    <span class="cb-price-display__selling"{% if ctx == 'pdp' %} data-price{% endif %}>
+      <span class="visually-hidden">{{ 'content.price_sale' | t | default: 'Sale price' }}&nbsp;</span>
+      <bdi>{{ sell_fmt }}</bdi>
+    </span>
+    <span
+      class="cb-price-display__badge"
+      {% if ctx == 'pdp' %}data-discount-badge{% endif %}
+      {% unless is_available %}hidden{% endunless %}
+    >-{{ pct }}%{% if settings.sale_badge_label != blank %} {{ settings.sale_badge_label | escape }}{% endif %}</span>
+  {%- else -%}
+    {%- if ctx == 'pdp' -%}
+      <s class="cb-price-display__original" data-compare-price hidden><bdi></bdi></s>
+    {%- endif -%}
+    <span class="cb-price-display__selling"{% if ctx == 'pdp' %} data-price{% endif %}>
+      <bdi>{{ sell_fmt }}</bdi>
+    </span>
+    {%- if ctx == 'pdp' -%}
+      <span class="cb-price-display__badge" data-discount-badge hidden></span>
+    {%- endif -%}
+  {%- endif -%}
+</div>

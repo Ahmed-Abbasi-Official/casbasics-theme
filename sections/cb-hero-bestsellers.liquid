@@ -110,7 +110,7 @@
                   <div class="cb-hero__item-info">
                     <a class="cb-hero__item-title" href="{{ product.url }}">{{ product.title }}</a>
                     {%- if product.available -%}
-                      <div class="cb-hero__item-price">{{ product.price | money }}</div>
+                      <div class="cb-hero__item-price">{%- render 'price-display', product: product, context: 'card' -%}</div>
                     {%- else -%}
                       <div class="cb-hero__item-soldout">{{ 'products.product.sold_out' | t }}</div>
                     {%- endif -%}
@@ -162,10 +162,7 @@
                 <div>
                   <a class="cb-hero__item-title" href="{{ product.url }}">{{ product.title }}</a>
                   <div class="cb-hero__item-price">
-                    {{- product.price | money -}}
-                    {%- if product.compare_at_price > product.price -%}
-                      <s>{{ product.compare_at_price | money }}</s>
-                    {%- endif -%}
+                    {%- render 'price-display', product: product, context: 'card' -%}
                   </div>
 
                   {%- if product.available -%}

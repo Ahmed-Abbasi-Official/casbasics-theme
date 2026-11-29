@@ -987,11 +987,22 @@ class CbProduct extends HTMLElement {
 
     this.idInput.value = variant.id;
     const price = this.querySelector('[data-price]');
-    if (price) price.textContent = variant.price;
+    if (price) {
+      const bdi = price.querySelector('bdi');
+      if (bdi) bdi.textContent = variant.price;
+      else price.textContent = variant.price;
+    }
     const compare = this.querySelector('[data-compare-price]');
     if (compare) {
       compare.hidden = !variant.compare;
-      compare.textContent = variant.compare || '';
+      const bdi = compare.querySelector('bdi');
+      if (bdi) bdi.textContent = variant.compare || '';
+      else compare.textContent = variant.compare || '';
+    }
+    const badge = this.querySelector('[data-discount-badge]');
+    if (badge) {
+      badge.hidden = !variant.available || !variant.badge;
+      badge.textContent = variant.badge || '';
     }
     add.disabled = !variant.available;
     if (buy) buy.disabled = !variant.available;

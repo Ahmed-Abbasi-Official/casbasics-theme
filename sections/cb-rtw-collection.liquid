@@ -291,7 +291,9 @@
                   </div>
                   <div class="cb-rtw__card-info">
                     <a class="cb-rtw__card-title" href="{{ product.url | within: collection }}">{{ product.title }}</a>
-                    <a class="cb-rtw__card-price" href="{{ product.url | within: collection }}">{{ product.price | money }}</a>
+                    <a class="cb-rtw__card-price" href="{{ product.url | within: collection }}">
+                      {%- render 'price-display', product: product, context: 'card' -%}
+                    </a>
                   </div>
                 </li>
               {%- endfor -%}

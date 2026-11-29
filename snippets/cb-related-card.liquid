@@ -35,6 +35,8 @@
   </div>
   <div class="cb-related-card__info">
     <a class="cb-related-card__title" href="{{ product.url }}">{{ product.title }}</a>
-    <a class="cb-related-card__price" href="{{ product.url }}">{{ product.price | money }}</a>
+    <a class="cb-related-card__price" href="{{ product.url }}">
+      {%- render 'price-display', product: product, context: 'card' -%}
+    </a>
   </div>
 </div>

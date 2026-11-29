@@ -67,12 +67,36 @@
     <script type="application/json" data-cb-variants>
       [
         {%- for variant in product.variants -%}
+          {%- liquid
+            assign v_orig = 0
+            assign v_sell = variant.price
+            assign v_pct = 0
+            if variant.compare_at_price > variant.price
+              assign v_orig = variant.compare_at_price
+              assign v_sell = variant.price
+              assign v_diff = v_orig | minus: v_sell
+              assign v_pct = v_diff | times: 100.0 | divided_by: v_orig | round
+            elsif settings.global_discount_enable and settings.global_discount_percent > 0 and variant.price > 0
+              assign v_pct = settings.global_discount_percent | plus: 0
+              assign v_orig = variant.price
+              assign v_keep = 100 | minus: v_pct
+              assign v_sell = v_orig | times: v_keep | divided_by: 100.0 | round
+            endif
+            assign v_badge = ''
+            if v_orig > v_sell and v_pct > 0
+              assign v_badge = '-' | append: v_pct | append: '%'
+              if settings.sale_badge_label != blank
+                assign v_badge = v_badge | append: ' ' | append: settings.sale_badge_label
+              endif
+            endif
+          -%}
           {
             "id": {{ variant.id }},
             "options": {{ variant.options | json }},
             "available": {{ variant.available | json }},
-            "price": {{ variant.price | money | json }},
-            "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %}
+            "price": {{ v_sell | money | json }},
+            "compare": {% if v_orig > v_sell and v_pct > 0 %}{{ v_orig | money | json }}{% else %}null{% endif %},
+            "badge": {% if v_badge != '' %}{{ v_badge | json }}{% else %}null{% endif %}
           }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ]
@@ -155,10 +179,7 @@
 
           <div class="cb-pdp__block cb-pdp__block--price">
             <div class="cb-pdp__price">
-              <span class="cb-pdp__price-regular" data-price>{{ current_variant.price | money }}</span>
-              <s class="cb-pdp__price-compare" data-compare-price{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>
-                {{- current_variant.compare_at_price | money -}}
-              </s>
+              {%- render 'price-display', variant: current_variant, product: product, context: 'pdp' -%}
               {%- if section.settings.trust_text != blank -%}
                 <a class="cb-pdp__trust" href="{{ section.settings.trust_link | default: '#' }}">
                   <span class="cb-pdp__trust-stars" aria-hidden="true">★★★★★</span>
@@ -655,6 +676,32 @@
     {%- endif -%}
   </cb-product>
 </div>
+
+{%- liquid
+  assign ld_sell = current_variant.price
+  if current_variant.compare_at_price <= current_variant.price and settings.global_discount_enable and settings.global_discount_percent > 0 and current_variant.price > 0
+    assign ld_keep = 100 | minus: settings.global_discount_percent
+    assign ld_sell = current_variant.price | times: ld_keep | divided_by: 100.0 | round
+  endif
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ shop.url | append: product.url | json }},
+    {%- if product.featured_media -%}
+      "image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],
+    {%- endif -%}
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": {{ ld_sell | divided_by: 100.0 | json }},
+      "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "url": {{ shop.url | append: current_variant.url | json }}
+    }
+  }
+</script>
 
 {% schema %}
 {
