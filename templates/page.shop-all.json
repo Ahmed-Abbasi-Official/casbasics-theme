@@ -80,13 +80,14 @@
             "width": "full",
             "eyebrow": "Featured collection",
             "accent_text": "",
-            "heading": "",
-            "link_label": "Shop the collection",
-            "link": ""
+            "heading": "Collection",
+            "link_label": "Premium Abaya",
+            "link": "shopify://collections/premium-abaya"
           }
         },
         "banner_0057": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "collection": "winter-nights",
             "image": "shopify://shop_images/Gemini_Generated_Image_fddat8fddat8fdda.jpg",
@@ -100,6 +101,7 @@
         },
         "banner_0058": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "collection": "turkish-cupro",
             "image": "shopify://shop_images/c-2919-2.jpg",
@@ -360,6 +362,7 @@
         },
         "collection_005v": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "winter-abaya",
             "image": "shopify://shop_images/winter.webp",
@@ -370,6 +373,7 @@
         },
         "collection_005p": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "lace-abaya",
             "image": "shopify://shop_images/lace_2.webp",
@@ -380,6 +384,7 @@
         },
         "collection_005q": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "",
             "image": "shopify://shop_images/rtw.webp",
@@ -390,6 +395,7 @@
         },
         "collection_005r": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "work-abayas-professional-office-wear",
             "image": "shopify://shop_images/work.webp",
@@ -400,6 +406,7 @@
         },
         "collection_005s": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "hajj-and-umrah-abayas",
             "image": "shopify://shop_images/umrah.webp",
@@ -410,6 +417,7 @@
         },
         "collection_005t": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "pleated-abayas",
             "image": "shopify://shop_images/pleated.webp",
@@ -420,6 +428,7 @@
         },
         "collection_005u": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "embroidered-abaya",
             "image": "shopify://shop_images/embroidered_5feb5149-848f-4f7f-ae1e-0833da061ce1.webp",
@@ -430,6 +439,7 @@
         },
         "collection_005w": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "under-abaya-dress",
             "image": "shopify://shop_images/dresses.webp",
@@ -457,7 +467,7 @@
         "heading_alignment": "left",
         "show_line": false,
         "limit": 12,
-        "columns": 5,
+        "columns": 2,
         "mobile_layout": "two",
         "image_ratio": "portrait",
         "title_position": "below",

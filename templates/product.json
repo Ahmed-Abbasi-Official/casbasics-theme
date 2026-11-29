@@ -49,10 +49,11 @@
         },
         "acc_delivery": {
           "type": "accordion",
+          "disabled": true,
           "settings": {
             "title": "Delivery & returns",
             "source": "custom",
-            "content": "<p><strong>Made to measure</strong><br>With you within 12–15 days of your order.</p><p><strong>Ready to wear</strong><br>Dispatched within 1–2 days.</p><p><strong>International</strong><br>Delivery times vary by destination.</p><p><strong>Exchanges</strong><br>Each abaya is made for you, so please read our <a href=\"/pages/exchange-refund-policy\" title=\"Exchange policy\">exchange policy</a> before ordering.</p>"
+            "content": "<p><strong>Made to measure</strong><br/>With you within 12–15 days of your order.</p><p><strong>Ready to wear</strong><br/>Dispatched within 1–2 days.</p><p><strong>International</strong><br/>Delivery times vary by destination.</p><p><strong>Exchanges</strong><br/>Each abaya is made for you, so please read our <a href=\"/pages/exchange-refund-policy\" title=\"Exchange policy\">exchange policy</a> before ordering.</p>"
           }
         }
       },
@@ -63,18 +64,21 @@
         "acc_delivery"
       ],
       "settings": {
-        "badge_made": "Made to measure",
-        "badge_ready": "Ready to wear",
+        "badge_made": "",
+        "badge_ready": "",
         "trust_text": "Trusted by 6000+ Women!",
         "trust_link": "shopify://pages/cas-family-reviews",
-        "sheila_text": "Paired with its sheila.",
+        "sheila_text": "",
         "sheila_type": "",
         "size_chart_page": "abaya-size-chart",
-        "size_guide_label": "Size guide",
-        "floating_label": "📏 Size Chart",
+        "size_guide_label": "",
+        "floating_label": "",
         "delivery_title": "Made for you after you order",
         "delivery_steps": "You|order\nCut to|your size\nSewn &|finished\nDelivered|to you",
+        "rtw_title": "Ready to wear",
+        "rtw_text": "Already made, and sent to you once you order",
         "show_fields": false,
+        "fields_type": "Abaya",
         "style_label": "Abaya Style",
         "style_placeholder": "-- Please Select --",
         "style_options": "Open Front (As Seen On Model)\nClosed Front (With buttons)\nHalf Closed Front (3-4 Buttons from top)\nCompletely Closed (To wear from top)",
@@ -96,21 +100,11 @@
         "background_color": "",
         "text_color": "",
         "padding_top": 30,
-        "padding_bottom": 60,
-        "rtw_title": "Ready to wear",
-        "rtw_text": "Already made, and sent to you once you order",
-        "fields_type": "Abaya"
+        "padding_bottom": 60
       }
     },
     "text_loved": {
       "type": "cb-text",
-      "settings": {
-        "width": "narrow",
-        "alignment": "center",
-        "style": "classic",
-        "padding_top": 56,
-        "padding_bottom": 28
-      },
       "blocks": {
         "text_loved": {
           "type": "text",
@@ -122,7 +116,174 @@
       },
       "block_order": [
         "text_loved"
-      ]
+      ],
+      "settings": {
+        "width": "narrow",
+        "alignment": "center",
+        "style": "classic",
+        "background_color": "",
+        "text_color": "",
+        "padding_top": 56,
+        "padding_bottom": 28
+      }
+    },
+    "video_reviews": {
+      "type": "cb-video-reviews",
+      "blocks": {
+        "reel_1": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Hessa A.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_2": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Sarah S.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_3": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Maha O.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_4": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Analyn R.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_5": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Aylin C.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_6": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Farwa F.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_7": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Fatema A.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_8": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Hafsah U.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_10": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Afroze Faisal S.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        },
+        "reel_11": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "preview_url": "",
+            "poster_url": "",
+            "name": "Aisha A.",
+            "verified": true,
+            "rating": 5,
+            "color": "#a8a8a8",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "reel_1",
+        "reel_2",
+        "reel_3",
+        "reel_4",
+        "reel_5",
+        "reel_6",
+        "reel_7",
+        "reel_8",
+        "reel_10",
+        "reel_11"
+      ],
+      "settings": {
+        "autoplay": true,
+        "show_name": true,
+        "show_rating": true,
+        "show_arrows_mobile": false,
+        "radius": 16,
+        "background_color": "",
+        "text_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     },
     "comparison": {
       "type": "cb-comparison",
@@ -164,6 +325,7 @@
         },
         "row_6": {
           "type": "row",
+          "disabled": true,
           "settings": {
             "us": "Made to order, so nothing goes to waste",
             "them": "Fast fashion and overstock"
@@ -172,7 +334,7 @@
         "row_7": {
           "type": "row",
           "settings": {
-            "us": "Pay by card, Tabby or cash on delivery",
+            "us": "Pay by card or cash on delivery",
             "them": "Card payment only"
           }
         }
@@ -219,11 +381,12 @@
           "type": "item",
           "settings": {
             "question": "How can I track my order?",
-            "answer": "<p>Email us at info@casbasics.com or message us through the chat at the bottom of the page with your order number, and we’ll update you.</p>"
+            "answer": "<p>Email us at saifabayadubai@gmail.com or message us through the chat at the bottom of the page with your order number, and we’ll update you.</p>"
           }
         },
         "q_2": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "Can I receive an abaya sooner?",
             "answer": "<p>Yes. Our ready-to-wear pieces are already made and are dispatched within 1–2 days. You’ll find them in the Ready to Wear collection, marked \"RTW\" in the name.</p>"
@@ -233,11 +396,12 @@
           "type": "item",
           "settings": {
             "question": "How long will my order take?",
-            "answer": "<p>Made-to-measure abayas arrive within 12–15 days of your order.</p><p>If 15 days have passed and your order hasn’t arrived, message us on WhatsApp or email info@casbasics.com with your full name and phone number. We’ll come back to you within 24 hours.</p>"
+            "answer": "<p>Made-to-measure abayas are delivered within <strong>1–2 days across the UAE</strong>.</p><p>If your order has not arrived within 2 days, please contact us on WhatsApp or email <a href=\"mailto:saifabayadubai@gmail.com\"><strong>saifabayadubai@gmail.com</strong></a> with your full name and phone number. Our team will get back to you within 24 hours.</p>"
           }
         },
         "q_4": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "Which fabrics are best for warm weather?",
             "answer": "<p>For warm days and everyday wear, choose a lighter fabric. <strong>Nada</strong>, <strong>Crepe</strong> and <strong>Chiffon</strong> are light and breathable, and <strong>Linen</strong> is made for summer: natural, airy and durable. Each keeps you cool without compromising on elegance.</p>"
@@ -245,6 +409,7 @@
         },
         "q_5": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "Which customisations are available?",
             "answer": "<p>Most customisations are <strong>complimentary</strong>. We tailor every abaya to your size, from XS to 3XL, and to any length up to 63″. You can also add buttons to the front or sleeves, choose a zip or button closure (thoughtful for nursing mothers), add pockets, choose your neckline, or remove our logo from the abaya or shayla.</p><p>A few additions carry a small fee: a full lining (batana) is AED 70, an extra chiffon layer is AED 100, and a longer shayla is AED 40. We’ll always confirm any charge before your order is finalised.</p>"
@@ -266,6 +431,7 @@
         },
         "q_8": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "Which fabrics do you offer, and which suit which occasion?",
             "answer": "<p>For everyday wear, <strong>Nada</strong> is soft and light, and <strong>Crepe</strong> is comfortable and breathable with a gentle drape. <strong>Chiffon</strong> is airy and usually layered. For work or formal occasions, <strong>Jacquard</strong> and <strong>Soft Jacquard</strong> bring texture and structure. For weddings and evenings, <strong>Bridal Satin</strong> has a subtle sheen and <strong>Dantel lace</strong> adds intricate detail. <strong>Velvet</strong>, <strong>Suede</strong> and <strong>Tweed</strong> are our winter fabrics, and <strong>Linen</strong> is for summer.</p>"
@@ -275,11 +441,12 @@
           "type": "item",
           "settings": {
             "question": "How do I make sure my abaya fits?",
-            "answer": "<p>Made-to-measure abayas are cut to your measurements. We work from garment measurements rather than body measurements, so the easiest way is to measure an abaya you already love: chest, hips, length, sleeve from the neck and shoulder, in inches. We also offer standard sizes from XS to 3XL, in any length. If anything isn’t right after delivery, our team will help with an alteration or replacement.</p>"
+            "answer": "<p>Made-to-measure abayas are tailored according to your preferred measurements. We offer standard sizes from <strong>XS to 3XL</strong> in different lengths. If you need help with sizing or any adjustment after delivery, our team is happy to assist.</p>"
           }
         },
         "q_10": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "How do I send my measurements?",
             "answer": "<p>Send us your measurements in inches: chest, hips, abaya length, sleeve length (from the neck) and shoulder width. Measuring a similar abaya gives the most accurate result. <a href=\"/pages/abaya-size-chart\" title=\"Size guide\">See our size guide</a>.</p><p>Made-to-measure abayas arrive within 12–15 days of your order. Need it sooner? Our ready-to-wear pieces are dispatched within 1–2 days.</p>"
@@ -316,27 +483,13 @@
     },
     "icons": {
       "type": "cb-icons-row",
-      "settings": {
-        "heading": "",
-        "text": "",
-        "style": "boxes",
-        "layout": "inline",
-        "columns": 3,
-        "mobile_two_columns": false,
-        "icon_size": 30,
-        "show_numbers": false,
-        "padding_top": 20,
-        "padding_bottom": 56,
-        "box_color": "#e8e4dd",
-        "background_color": "#e7e4e1"
-      },
       "blocks": {
         "item_001o": {
           "type": "item",
           "settings": {
             "icon": "thin-truck",
             "title": "Free delivery",
-            "text": "<p>On UAE orders over AED 999</p>"
+            "text": "<p>Free delivery is available on all UAE.&nbsp;</p>"
           }
         },
         "item_001p": {
@@ -360,124 +513,26 @@
         "item_001o",
         "item_001p",
         "item_001q"
-      ]
-    },
-    "video_reviews": {
-      "type": "cb-video-reviews",
-      "blocks": {
-        "reel_1": {
-          "type": "reel",
-          "settings": {
-            "name": "Hessa A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_2": {
-          "type": "reel",
-          "settings": {
-            "name": "Sarah S.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_3": {
-          "type": "reel",
-          "settings": {
-            "name": "Maha O.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_4": {
-          "type": "reel",
-          "settings": {
-            "name": "Analyn R.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_5": {
-          "type": "reel",
-          "settings": {
-            "name": "Aylin C.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_6": {
-          "type": "reel",
-          "settings": {
-            "name": "Farwa F.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_7": {
-          "type": "reel",
-          "settings": {
-            "name": "Fatema A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_8": {
-          "type": "reel",
-          "settings": {
-            "name": "Hafsah U.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_10": {
-          "type": "reel",
-          "settings": {
-            "name": "Afroze Faisal S.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        },
-        "reel_11": {
-          "type": "reel",
-          "settings": {
-            "name": "Aisha A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8"
-          }
-        }
-      },
-      "block_order": [
-        "reel_1",
-        "reel_2",
-        "reel_3",
-        "reel_4",
-        "reel_5",
-        "reel_6",
-        "reel_7",
-        "reel_8",
-        "reel_10",
-        "reel_11"
       ],
       "settings": {
-        "autoplay": true,
-        "show_name": true,
-        "show_rating": true,
-        "show_arrows_mobile": false,
-        "radius": 16,
-        "background_color": "",
+        "heading": "",
+        "text": "",
+        "style": "boxes",
+        "border_top": false,
+        "border_bottom": false,
+        "layout": "inline",
+        "columns": 3,
+        "mobile_two_columns": false,
+        "mobile_full_item": "first",
+        "icon_size": 30,
+        "show_numbers": false,
+        "box_color": "#e8e4dd",
+        "background_color": "#e7e4e1",
         "text_color": "",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "description_color": "",
+        "line_color": "",
+        "padding_top": 20,
+        "padding_bottom": 56
       }
     }
   },
