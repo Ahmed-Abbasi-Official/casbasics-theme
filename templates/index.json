@@ -2247,6 +2247,7 @@
         },
         "item_faq_9": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "Do you have lace abayas?",
             "answer": "<p>Yes. CAS offers <a href=\"/collections/lace-abaya\" title=\"Lace Abaya\">lace abayas</a> featuring intricate dantel and embroidered lace detailing, perfect for formal events, Eid, and special occasions. Lace styles can also be customized in size and length.</p>"
@@ -2256,20 +2257,20 @@
           "type": "item",
           "settings": {
             "question": "Do you sell black abaya work abayas?",
-            "answer": "<p>Yes. <a href=\"/collections/black-abaya\" title=\"Black Abaya\">Black abayas</a> are one of our most popular styles. We offer black work abayas featuring embroidery, handwork, lace details, and elegant finishes suitable for daily wear, formal gatherings, and festive occasions. Check our <a href=\"/collections/work-abayas-professional-office-wear\" title=\"Work Abayas – Professional & Office Wear Styles\">dedicated work Abaya Collection</a></p>"
+            "answer": "<p>Yes. <a href=\"/collections/black-abaya\" title=\"Black Abaya\">Black abayas</a> are one of our most popular styles. We offer black work abayas featuring embroidery, handwork, lace details, and elegant finishes suitable for daily wear, formal gatherings, and festive occasions.&nbsp;</p>"
           }
         },
         "item_faq_2": {
           "type": "item",
           "settings": {
             "question": "Can I make adjustments to an abaya?",
-            "answer": "<p>Yes, it is possible to make adjustments to an abaya. Please contact our team through <a href=\"https://api.whatsapp.com/send/?phone=971585959872&text&type=phone_number&app_absent=0\" target=\"_blank\" title=\"https://api.whatsapp.com/send/?phone=971585959872&text&type=phone_number&app_absent=0\">WhatsApp</a> to discuss the details and place your order.</p>"
+            "answer": "<p>Yes, it is possible to make adjustments to an abaya. Please contact our team through&nbsp;<a href=\"https://api.whatsapp.com/send/?phone=971585959872&text&type=phone_number&app_absent=0\" target=\"_blank\" title=\"https://api.whatsapp.com/send/?phone=971585959872&text&type=phone_number&app_absent=0\">WhatsApp</a>&nbsp;to discuss the details and place your order.</p>"
           }
         },
         "item_faq_4": {
           "type": "item",
           "settings": {
-            "question": "What is CAS Exchange or Refund Policy?",
+            "question": "What is Saif Abaya Exchange or Refund Policy?",
             "answer": "<p>Our Exchange Policy lasts 7 days (Terms and Conditions apply). After 7 days we cannot offer you an exchange.<br/>To be eligible for an exchange, your item must be unused and in the same condition you received it. For more info please go through our <a href=\"https://casbasics.com/pages/exchange-refund-policy\" target=\"_blank\" title=\"Exchange Policy\">exchange policy here.</a></p>"
           }
         },
