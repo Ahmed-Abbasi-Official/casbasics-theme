@@ -2278,18 +2278,19 @@
           "type": "item",
           "settings": {
             "question": "Do you ship internationally?",
-            "answer": "<p>Yes, we ship our products worldwide!</p><p><strong>Please note that free shipping does not apply to international orders</strong>, and shipping rates may vary depending on your region.</p><p>We use <strong>DHL </strong>for reliable and efficient international shipping.</p>"
+            "answer": "<p>No, we currently deliver our products <strong>only across the UAE</strong>. We do not offer international shipping outside the UAE. Our delivery service is available throughout the UAE for a convenient shopping experience.</p>"
           }
         },
         "item_faq_8": {
           "type": "item",
           "settings": {
             "question": "Do you sell authentic Emirati abayas?",
-            "answer": "<p>Yes. CAS Abaya is a Dubai-based brand offering elegant Emirati abayas that blend tradition with modern tailoring. Our designs reflect classic modest silhouettes with refined fabrics and contemporary detailing.</p>"
+            "answer": "<p>Yes. Saif Abaya is a Dubai-based brand offering elegant Emirati abayas that blend tradition with modern tailoring. Our designs reflect classic modest silhouettes with refined fabrics and contemporary detailing.</p>"
           }
         },
         "item_faq_10": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "question": "What is the best abaya for Umrah?",
             "answer": "<p>For Umrah, we recommend lightweight, breathable fabrics such as <a href=\"/collections/nada\" title=\"Nada Abaya\">Nada</a> or Crepe in simple, modest designs. Black abayas with minimal embellishment are popular for comfort and practicality during travel and worship. Check our dedicated <a href=\"/collections/hajj-and-umrah-abayas\" title=\"Hajj and Umrah Abayas\">Umrah Abaya Collection</a></p>"
@@ -2327,6 +2328,7 @@
     },
     "referral": {
       "type": "cb-referral",
+      "disabled": true,
       "settings": {
         "width": "normal",
         "heading": "Give 10%, Get AED 30",
@@ -2352,7 +2354,7 @@
           "settings": {
             "icon": "thin-truck",
             "title": "Free Shipping",
-            "text": "<p>on all orders over AED 999 (UAE only)</p>"
+            "text": "<p>Free delivery is available across the UAE.</p>"
           }
         },
         "item_001a": {
