@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "title": {
+      "type": "cb-page-title",
+      "settings": {
+        "heading": "Exchange Policy",
+        "show_content": false,
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    },
+    "content": {
+      "type": "cb-text",
+      "settings": {
+        "width": "normal",
+        "alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "style": "classic"
+      },
+      "blocks": {
+        "body": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>STRICTLY NO REFUND POLICY:</strong><br>Crystal Abaya Studio does not offer returns/refunds.</p><p><strong>CAS EXCHANGE POLICY:</strong></p><p><br><br>Our Exchange policy lasts 7 days.</p><p>CAS EXCHANGE POLICY ONLY APPLIES TO UAE ORDERS.</p><p><br>TERMS AND CONDITIONS APPLY (Please read below)</p><p><br>We do not have any ready made abayas available. Once an order is placed, fabric is bought from the market and customized as per the customers request.</p><p>The abaya will be customized as per your measurements and requirements.</p><p>1) If the abaya is loose on you we will alter it (make it smaller) for 50 dhs (delivery charges included).</p><p>2) If it is small, we will have to make a new piece for you. Stitching charges of 150 dhs will apply (delivery charges included). (this does not apply to the Eid abayas. Handwork abayas may have different charges depending on which design).</p><p>3) If you are not satisfied with the fabric, the same stitching and delivery charges as stated above (150 dhs) will apply for a new abaya.</p><p>To be eligible for an exchange, your item must be unused and in the same condition you received it. It must also be in the original packaging.</p><p>No Exchanges during Sale/Promotions.<br>No Exchanges on Under Abayas &amp; Inner Wear.<br>No Exchanges for Ready to wear items.</p><p><br><br><strong>Sale items:</strong><br>Only regular priced items may be exchanged. Unfortunately sale items and ready to wear items cannot be exchanged.</p><p><br><strong>DISCLAIMER:</strong><br>You will be responsible for paying for your own shipping costs when exchanging your item. Depending on the delivery address provided, the time it may take for your exchanged product to reach you may vary.</p><p><br><strong>Exchanges:</strong><br>We only replace items that are defective or damaged free of charge. If you require an exchange due to an issue with sizing, please send us an email at <a href=\"mailto:info@casbasics.com\">info@casbasics.com</a> and we will discuss the matter further.</p><p>Exchanges will only be processed through email. Team CAS thanks you for your understanding.</p><p><br>International Returns, Exchanges, and Refunds<br>This policy applies to international orders only.</p><p><strong>Ready to Wear Products</strong><br>For ready-to-wear items, we offer returns, exchanges, or refunds within 7 days of delivery.</p><p>To be eligible, the item must be unworn, unwashed, and in its original condition with all tags attached.</p><p>To start a return or exchange, please contact our customer support team at <a href=\"mailto:info@casbasics.com\">info@casbasics.com</a>.</p><p><strong>Customized Products</strong><br>Please note that all sales are final for customized or personalized products. We do not offer returns, exchanges, or refunds for these items as they are specially made for you.</p><p><strong>Refund Processing</strong><br>Once we receive and inspect your returned ready-to-wear item, we will process your refund. Please allow up to 30 business days for the refund to be credited back to your original payment method. The timing may vary depending on your bank or credit card company.</p><p>Important: Please be aware that customers are responsible for all return shipping costs, duties, and taxes. We recommend using a trackable shipping service. We are not responsible for lost return shipments.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "body"
+      ]
+    }
+  },
+  "order": [
+    "title",
+    "content"
+  ]
+}
