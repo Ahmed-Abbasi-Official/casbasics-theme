@@ -131,11 +131,18 @@
       {%- comment -%} Details {%- endcomment -%}
       <div class="cb-pdp__details">
         <div class="cb-pdp__info">
-          <div class="cb-pdp__block cb-pdp__block--type">
-            <span class="cb-pdp__type">
-              {%- if ready_to_wear -%}{{ section.settings.badge_ready }}{%- else -%}{{ section.settings.badge_made }}{%- endif -%}
-            </span>
-          </div>
+          {%- liquid
+            if ready_to_wear
+              assign badge_label = section.settings.badge_ready | strip
+            else
+              assign badge_label = section.settings.badge_made | strip
+            endif
+          -%}
+          {%- if badge_label != blank -%}
+            <div class="cb-pdp__block cb-pdp__block--type">
+              <span class="cb-pdp__type">{{ badge_label }}</span>
+            </div>
+          {%- endif -%}
 
           <div class="cb-pdp__block cb-pdp__block--title">
             <div class="cb-pdp__title-line">
