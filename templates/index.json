@@ -1786,7 +1786,7 @@
         "text_000y": {
           "type": "text",
           "settings": {
-            "text": "<p>At <strong>CAS Abaya</strong>, you can shop high-quality <strong>designer abayas online</strong> with <strong>worldwide delivery</strong>. Our abayas are crafted with premium fabrics like Turkish Cupro and Crepe, offering elegant designs that blend modern style with modest fashion.</p><p>You can explore and order your favorite abaya directly from our online store — <a href=\"/\"><strong>CASBasics.com</strong></a> — and enjoy secure international shipping.</p><p>Whether you’re shopping online or visiting in person, CAS Basics ensures a luxury abaya experience — trusted by modest fashion lovers around the world.</p>",
+            "text": "<p>At <strong>Saif Abaya</strong>, you can shop high-quality <strong>designer abayas online</strong> with <strong>worldwide delivery</strong>. Our abayas are made with premium fabrics like Turkish Cupro and Crepe, featuring elegant designs that combine modern style with timeless modest fashion.</p><p>You can browse and order your favorite abaya directly from our online store, <strong>saifabayadubai.com</strong>, and enjoy secure international shipping.</p><p>Whether you shop online or visit us in person, Saif Abaya offers a premium abaya experience, trusted by modest fashion lovers around the world.</p>",
             "size": "normal"
           }
         }
@@ -1814,7 +1814,7 @@
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-11-27_at_3.51.06_PM.jpg",
             "address": "Souq naif shop 78 Deira Dubai",
-            "hours": "<p>Mon - Sun: 10 AM–2 PM, 4–11 PM</p>",
+            "hours": "<p>Mon - Sun: 10 AM–12 PM</p>",
             "map_link": "",
             "map_label": "View on Google Maps"
           }
@@ -2200,6 +2200,7 @@
         "reel_19",
         "reel_20"
       ],
+      "disabled": true,
       "settings": {
         "autoplay": true,
         "show_name": true,
@@ -2219,7 +2220,7 @@
           "type": "item",
           "settings": {
             "question": "How can I track my order?",
-            "answer": "<p>To see your order status, please email your order details to info@casbasics.com or provide these details into Quick Chat icon on bottom left.</p>"
+            "answer": "<p>To see your order status, please email your order details to saifabayadubai@gmail.com or provide these details into Quick Chat icon on bottom left.</p>"
           }
         },
         "item_faq_3": {
