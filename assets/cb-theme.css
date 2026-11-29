@@ -6174,6 +6174,14 @@ a.cb-loyalty-card:hover {
   color: #0b0b0b;
 }
 
+.cb-pdp__free-size {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0b0b0b;
+}
+
 .cb-pdp__value-input {
   position: absolute !important;
   width: 1px;
