@@ -1529,6 +1529,7 @@
     },
     "overlapping": {
       "type": "cb-overlapping-images",
+      "disabled": true,
       "settings": {
         "image_1": "shopify://shop_images/c-2916-classic-blue-lasercut-abaya-2.jpg",
         "image_2": "shopify://shop_images/c-2916-classic-blue-lasercut-abaya.jpg",
@@ -1586,6 +1587,7 @@
         "column_000l",
         "column_000m"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "show_line": false,
@@ -1609,7 +1611,7 @@
           "settings": {
             "icon": "prices.png",
             "title": "Affordable Prices",
-            "text": "<p>We offer abayas starting at AED 250 up to AED 800. We believe our abaya designs should be available to everyone regardless of one’s budget.</p>"
+            "text": "<p>We offer abayas ranging from AED 200 to AED 800. We believe everyone should have access to beautiful abaya designs, no matter their budget or style preferences.</p>"
           }
         },
         "item_why_2": {
@@ -1633,7 +1635,7 @@
           "settings": {
             "icon": "shipping.png",
             "title": "Free Shipping",
-            "text": "<p>We offer free shipping for all abaya UAE orders above AED 999 (UAE only).</p>"
+            "text": "<p>We offer free delivery across the UAE on all abaya.</p>"
           }
         },
         "item_why_5": {
@@ -1641,7 +1643,7 @@
           "settings": {
             "icon": "exchange.png",
             "title": "Exchange Policy",
-            "text": "<p>We don’t offer any refunds or returns. Head over to the CAS <a href=\"/policies/refund-policy\">refund policy</a>.</p>"
+            "text": "<p>We don’t offer any refunds or returns. Head over to the CAS <a href=\"/pages/exchange-policy\" title=\"Exchange Policy\">refund policy</a>.</p>"
           }
         },
         "item_why_6": {
@@ -1689,7 +1691,7 @@
         "item_why_9"
       ],
       "settings": {
-        "heading": "Why Choose CAS Abaya?",
+        "heading": "Why Choose Saif Abaya?",
         "text": "<p>If you are confused regarding your size, please head over to our size chart and easily choose your abaya dress size and length according to your body measurements and height. If you are still unsure and require further help, please do not hesitate to contact us. We are just a call or WhatsApp away.</p>",
         "style": "grid",
         "border_top": true,
