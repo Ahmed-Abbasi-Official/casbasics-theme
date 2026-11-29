@@ -76,7 +76,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2><a href=\"/collections/oud-coffee-early-access\" title=\"Oud & Coffee Collection\"><strong>Oud & Coffee Collection</strong></a></h2>",
+                "text": "<h2><a href=\"/collections/oud-coffee-early-access\" title=\"Oud & Coffee Collection\"><strong>Premium Abaya</strong></a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -215,7 +215,7 @@
       },
       "name": "Featured collection",
       "settings": {
-        "collection": "oud-coffee-collection",
+        "collection": "premium-abaya",
         "layout_type": "grid",
         "carousel_on_mobile": true,
         "max_products": 8,
