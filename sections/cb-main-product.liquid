@@ -388,24 +388,57 @@
                   </div>
                 {%- endif -%}
               {%- else -%}
-                {%- if section.settings.delivery_title != blank -%}
-                  <div class="cb-pdp__delivery">
-                    <div class="cb-pdp__delivery-head">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 20 20 4M7 4l13 13M4 7l3-3"/></svg>
-                      <span>{{ section.settings.delivery_title }}</span>
-                    </div>
-                    <ol class="cb-pdp__timeline">
-                      {%- assign steps = section.settings.delivery_steps | newline_to_br | split: '<br />' -%}
-                      {%- for step in steps -%}
-                        {%- assign step_text = step | strip -%}
-                        {%- if step_text != blank -%}
-                          <li class="cb-pdp__step{% if forloop.first %} is-current{% endif %}">
-                            <span class="cb-pdp__step-dot" aria-hidden="true"></span>
-                            <span class="cb-pdp__step-label">{{ step_text | escape | replace: '|', '<br>' }}</span>
-                          </li>
-                        {%- endif -%}
+                {%- if section.settings.show_delivery_steps -%}
+                  <div class="cb-pdp__delivery cb-pdp__delivery--steps">
+                    <div class="cb-pdp__delivery-grid">
+                      {%- for step_num in (1..3) -%}
+                        {%- liquid
+                          case step_num
+                            when 1
+                              assign s_icon = section.settings.delivery_step_1_icon
+                              assign s_img = section.settings.delivery_step_1_image
+                              assign s_title = section.settings.delivery_step_1_title
+                              assign s_sub = section.settings.delivery_step_1_sub
+                            when 2
+                              assign s_icon = section.settings.delivery_step_2_icon
+                              assign s_img = section.settings.delivery_step_2_image
+                              assign s_title = section.settings.delivery_step_2_title
+                              assign s_sub = section.settings.delivery_step_2_sub
+                            when 3
+                              assign s_icon = section.settings.delivery_step_3_icon
+                              assign s_img = section.settings.delivery_step_3_image
+                              assign s_title = section.settings.delivery_step_3_title
+                              assign s_sub = section.settings.delivery_step_3_sub
+                          endcase
+                        -%}
+                        <div class="cb-pdp__delivery-col">
+                          <div class="cb-pdp__delivery-icon" aria-hidden="true">
+                            {%- if s_img != blank -%}
+                              {{ s_img | image_url: width: 96 | image_tag: loading: 'lazy', alt: '' }}
+                            {%- else -%}
+                              {%- case s_icon -%}
+                                {%- when 'bag' -%}
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="m9.5 13.5 1.8 1.8 3.2-3.6"/></svg>
+                                {%- when 'truck' -%}
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v11H1z"/><path d="M15 8h4l4 4v3h-8V8Z"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></svg>
+                                {%- when 'house' -%}
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+                                {%- when 'box' -%}
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>
+                                {%- else -%}
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+                              {%- endcase -%}
+                            {%- endif -%}
+                          </div>
+                          {%- if s_title != blank -%}
+                            <p class="cb-pdp__delivery-title">{{ s_title | escape }}</p>
+                          {%- endif -%}
+                          {%- if s_sub != blank -%}
+                            <p class="cb-pdp__delivery-subtitle">{{ s_sub | escape }}</p>
+                          {%- endif -%}
+                        </div>
                       {%- endfor -%}
-                    </ol>
+                    </div>
                   </div>
                 {%- endif -%}
               {%- endif -%}
@@ -653,15 +686,56 @@
     { "type": "page", "id": "size_chart_page", "label": "Size chart page" },
     { "type": "text", "id": "size_guide_label", "label": "Size guide link", "default": "Size guide" },
     { "type": "text", "id": "floating_label", "label": "Floating tab", "info": "Fixed on the right edge, opens the size chart. Leave empty to hide", "default": "📏 Size Chart" },
-    { "type": "header", "content": "Made for you" },
-    { "type": "text", "id": "delivery_title", "label": "Heading", "info": "Shown for made-to-measure pieces", "default": "Made for you after you order" },
+    { "type": "header", "content": "Delivery steps" },
+    { "type": "checkbox", "id": "show_delivery_steps", "label": "Show delivery steps", "default": true },
     {
-      "type": "textarea",
-      "id": "delivery_steps",
-      "label": "Steps",
-      "info": "One per line; | starts a new line in the label",
-      "default": "You|order\nCut to|your size\nSewn &|finished\nDelivered|to you"
+      "type": "select",
+      "id": "delivery_step_1_icon",
+      "label": "Step 1 icon",
+      "options": [
+        { "value": "bag", "label": "Shopping bag" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "house", "label": "House" },
+        { "value": "box", "label": "Box" },
+        { "value": "check", "label": "Check" }
+      ],
+      "default": "bag"
     },
+    { "type": "image_picker", "id": "delivery_step_1_image", "label": "Step 1 custom icon (optional)" },
+    { "type": "text", "id": "delivery_step_1_title", "label": "Step 1 title", "default": "Order Placed" },
+    { "type": "text", "id": "delivery_step_1_sub", "label": "Step 1 subtitle", "default": "Day 1" },
+    {
+      "type": "select",
+      "id": "delivery_step_2_icon",
+      "label": "Step 2 icon",
+      "options": [
+        { "value": "bag", "label": "Shopping bag" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "house", "label": "House" },
+        { "value": "box", "label": "Box" },
+        { "value": "check", "label": "Check" }
+      ],
+      "default": "truck"
+    },
+    { "type": "image_picker", "id": "delivery_step_2_image", "label": "Step 2 custom icon (optional)" },
+    { "type": "text", "id": "delivery_step_2_title", "label": "Step 2 title", "default": "Order Dispatched" },
+    { "type": "text", "id": "delivery_step_2_sub", "label": "Step 2 subtitle", "default": "Within 1-2 days" },
+    {
+      "type": "select",
+      "id": "delivery_step_3_icon",
+      "label": "Step 3 icon",
+      "options": [
+        { "value": "bag", "label": "Shopping bag" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "house", "label": "House" },
+        { "value": "box", "label": "Box" },
+        { "value": "check", "label": "Check" }
+      ],
+      "default": "house"
+    },
+    { "type": "image_picker", "id": "delivery_step_3_image", "label": "Step 3 custom icon (optional)" },
+    { "type": "text", "id": "delivery_step_3_title", "label": "Step 3 title", "default": "Order Delivered" },
+    { "type": "text", "id": "delivery_step_3_sub", "label": "Step 3 subtitle", "default": "2-3 days" },
     { "type": "text", "id": "rtw_title", "label": "Ready to wear heading", "default": "Ready to wear" },
     { "type": "text", "id": "rtw_text", "label": "Ready to wear text", "default": "Already made, and sent to you once you order" },
     { "type": "header", "content": "Order notes" },
