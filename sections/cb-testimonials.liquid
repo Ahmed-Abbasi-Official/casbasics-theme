@@ -93,6 +93,19 @@
     overflow: visible;
   }
 
+  .cb-testimonial-card__media {
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .cb-testimonial-card__img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
   .cb-testimonials__arrow {
     position: absolute;
     top: 50%;
@@ -236,6 +249,23 @@
 
                 {%- if block.settings.text != blank -%}
                   <p class="cb-testimonial-card__text">{{ block.settings.text | escape }}</p>
+                {%- endif -%}
+
+                {%- if section.settings.show_images -%}
+                  {%- if block.settings.image != blank or block.settings.image_url != blank -%}
+                    <div class="cb-testimonial-card__media">
+                      {%- if block.settings.image != blank -%}
+                        {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'cb-testimonial-card__img', alt: block.settings.author | escape }}
+                      {%- else -%}
+                        <img
+                          class="cb-testimonial-card__img"
+                          src="{{ block.settings.image_url | escape }}"
+                          alt="{{ block.settings.author | escape }}"
+                          loading="lazy"
+                        >
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
                 {%- endif -%}
               </article>
             {%- endfor -%}
@@ -410,6 +440,12 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_images",
+      "label": "Show customer photos",
+      "default": true
+    },
+    {
       "type": "color",
       "id": "star_color",
       "label": "Star color",
@@ -433,6 +469,17 @@
       "type": "testimonial",
       "name": "Testimonial",
       "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer photo"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Fallback photo URL (optional)",
+          "info": "Used only when no image is uploaded above."
+        },
         {
           "type": "text",
           "id": "author",

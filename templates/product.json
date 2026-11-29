@@ -66,24 +66,13 @@
       "settings": {
         "badge_made": "",
         "badge_ready": "",
-        "trust_text": "",
+        "trust_text": "Trusted by 6000+ Women!",
         "trust_link": "shopify://pages/cas-family-reviews",
         "sheila_text": "",
         "sheila_type": "",
-        "available_lengths": "52,54,56,58,60,62",
         "size_chart_page": "abaya-size-chart",
         "size_guide_label": "",
         "floating_label": "",
-        "show_delivery_steps": true,
-        "delivery_step_1_icon": "bag",
-        "delivery_step_1_title": "Order Placed",
-        "delivery_step_1_sub": "Day 1",
-        "delivery_step_2_icon": "truck",
-        "delivery_step_2_title": "Order Dispatched",
-        "delivery_step_2_sub": "Within 1-2 days",
-        "delivery_step_3_icon": "house",
-        "delivery_step_3_title": "Order Delivered",
-        "delivery_step_3_sub": "2-3 days",
         "rtw_title": "Ready to wear",
         "rtw_text": "Already made, and sent to you once you order",
         "show_fields": false,
@@ -98,7 +87,7 @@
         "comments_help": "Any extra requirements (free of charge) such as: sleeve length, extra buttons, extra fabric behind buttons, buttons on dress for breastfeeding etc...",
         "buy_now_label": "Buy It Now",
         "stylist_label": "Speak to a stylist",
-        "stylist_link": "https://wa.me/971561736901",
+        "stylist_link": "https://wa.me/+971544065806",
         "upsell_heading": "Complete Your Look",
         "upsell_products": [
           "c-005-premium-white-under-abaya-dress",
@@ -142,6 +131,7 @@
         "testimonial_1": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/23/5kXv0HJg9_HPR-IDLWPL_orig_thumb.jpg",
             "author": "Hessa A.",
             "rating": 5,
             "date": "11 days ago",
@@ -151,6 +141,7 @@
         "testimonial_2": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/16/w9lNKBfxqd_v44KHgAMTD_orig_thumb.jpg",
             "author": "Sarah S.",
             "rating": 5,
             "date": "2 weeks ago",
@@ -160,6 +151,7 @@
         "testimonial_3": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/15/0LoicijY7_Wf4UBu1Jsx_orig_thumb.jpg",
             "author": "Maha O.",
             "rating": 5,
             "date": "a month ago",
@@ -174,8 +166,8 @@
       ],
       "settings": {
         "columns": 3,
-        "autoplay": true,
         "show_google_icon": true,
+        "show_images": true,
         "star_color": "#f59e0b",
         "card_background": "#ffffff",
         "background_color": "",
@@ -189,7 +181,6 @@
       "blocks": {
         "row_1": {
           "type": "row",
-          "disabled": true,
           "settings": {
             "us": "Made to your measurements, at no extra cost",
             "them": "Customisation charged as an extra"
@@ -319,7 +310,7 @@
           "type": "item",
           "settings": {
             "question": "Can I make changes to an abaya?",
-            "answer": "<p>Yes. Message our team on <a href=\"https://wa.me/971561736901\" title=\"https://wa.me/971561736901\">WhatsApp</a> to talk through the changes you’d like.</p>"
+            "answer": "<p>Yes. Message our team on <a href=\"https://wa.me/971585959872\" title=\"WhatsApp\">WhatsApp</a> to talk through the changes you’d like.</p>"
           }
         },
         "q_7": {
@@ -339,7 +330,6 @@
         },
         "q_9": {
           "type": "item",
-          "disabled": true,
           "settings": {
             "question": "How do I make sure my abaya fits?",
             "answer": "<p>Made-to-measure abayas are tailored according to your preferred measurements. We offer standard sizes from <strong>XS to 3XL</strong> in different lengths. If you need help with sizing or any adjustment after delivery, our team is happy to assist.</p>"
