@@ -180,6 +180,7 @@
               <div class="cb-pdp__options">
                 {%- for option in product.options_with_values -%}
                   {%- assign option_index = forloop.index0 -%}
+                  {%- assign option_name_lower = option.name | downcase | strip -%}
                   <div class="cb-pdp__option" role="radiogroup" aria-labelledby="CbOption-{{ section.id }}-{{ forloop.index0 }}" data-option-index="{{ forloop.index0 }}">
                     <div class="cb-pdp__option-head{% if forloop.first %} cb-pdp__option-head--first{% endif %}">
                       <span class="cb-pdp__option-name" id="CbOption-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}</span>
@@ -191,21 +192,35 @@
                       {%- endif -%}
                     </div>
                     <div class="cb-pdp__values">
-                      {%- for value in option.values -%}
-                        {%- assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
+                      {%- if option_name_lower == 'size' -%}
+                        {%- assign input_id = section.id | append: '-' | append: option_index | append: '-0' -%}
                         <input
                           class="cb-pdp__value-input visually-hidden"
                           type="radio"
                           id="{{ input_id }}"
                           name="cb-option-{{ section.id }}-{{ option_index }}"
-                          value="{{ value | escape }}"
-                          {% if option.selected_value == value %}
-                            checked
-                          {% endif %}
+                          value="{{ option.selected_value | default: option.values.first | escape }}"
+                          checked
                           data-option-value
                         >
-                        <label class="cb-pdp__value" for="{{ input_id }}">{{ value }}</label>
-                      {%- endfor -%}
+                        <label class="cb-pdp__value" for="{{ input_id }}">Free Size</label>
+                      {%- else -%}
+                        {%- for value in option.values -%}
+                          {%- assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
+                          <input
+                            class="cb-pdp__value-input visually-hidden"
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="cb-option-{{ section.id }}-{{ option_index }}"
+                            value="{{ value | escape }}"
+                            {% if option.selected_value == value %}
+                              checked
+                            {% endif %}
+                            data-option-value
+                          >
+                          <label class="cb-pdp__value" for="{{ input_id }}">{{ value }}</label>
+                        {%- endfor -%}
+                      {%- endif -%}
                     </div>
                   </div>
                 {%- endfor -%}
