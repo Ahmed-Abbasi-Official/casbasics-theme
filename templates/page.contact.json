@@ -40,13 +40,14 @@
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-11-27_at_3.51.06_PM_06806056-8c04-4098-9ad3-94a25df66ece.jpg",
             "address": "Store one — street, area, city",
-            "hours": "<p>10 AM – 2 PM, 4 PM – 11 PM</p>",
+            "hours": "<p>10 AM – 12 PM</p>",
             "map_link": "",
             "map_label": "View on Google Maps"
           }
         },
         "store_003s": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "address": "Store two — street, area, city",
             "hours": "<p>Sat – Thu: 10 AM – 10 PM<br/>Fri: 3 PM – 10 PM</p>",
@@ -56,6 +57,7 @@
         },
         "store_003t": {
           "type": "store",
+          "disabled": true,
           "settings": {
             "address": "Store three — street, area, city",
             "hours": "<p>Sat – Thu: 10 AM – 10 PM<br/>Fri: 3 PM – 10 PM</p>",
