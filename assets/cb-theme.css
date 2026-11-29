@@ -6174,6 +6174,18 @@ a.cb-loyalty-card:hover {
   color: #0b0b0b;
 }
 
+.cb-pdp__value-input {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .cb-pdp__value-input:checked + .cb-pdp__value {
   background: #0b0b0b;
   color: #fff;
