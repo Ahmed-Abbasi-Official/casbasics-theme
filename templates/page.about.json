@@ -106,6 +106,7 @@
     "banner": {
       "type": "cb-banner-image",
       "settings": {
+        "image": "shopify://shop_images/Gemini_Generated_Image_xbfaflxbfaflxbfa_4e847c04-082a-4fc0-8565-1173ff367e9b.jpg",
         "height": "large",
         "zoom": true,
         "overlay_opacity": 30,
