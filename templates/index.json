@@ -21,9 +21,9 @@
         "heading": "",
         "text": "",
         "button_label": "",
-        "button_link": "shopify://collections/new-in",
+        "button_link": "shopify://collections/premium-abaya",
         "button_label_2": "",
-        "button_link_2": "shopify://collections/all",
+        "button_link_2": "shopify://collections/premium-abaya",
         "show_panel": true,
         "panel_title": "Best sellers",
         "collection": "new-in",
@@ -278,6 +278,7 @@
         },
         "collection_0005": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "under-abaya-dress",
             "image": "shopify://shop_images/c-2937-premium-silver-turkish-cupro-abaya-3.jpg",
@@ -288,6 +289,7 @@
         },
         "collection_0006": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "abaya-sheila",
             "image": "shopify://shop_images/c-2923-black-printed-abaya-3.jpg",
@@ -311,7 +313,7 @@
         "heading_alignment": "center",
         "show_line": true,
         "limit": 12,
-        "columns": 6,
+        "columns": 4,
         "mobile_layout": "two",
         "image_ratio": "circle",
         "title_position": "center",
