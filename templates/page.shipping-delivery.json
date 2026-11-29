@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "title": {
+      "type": "cb-page-title",
+      "settings": {
+        "heading": "Shipping & Delivery",
+        "show_content": false,
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    },
+    "content": {
+      "type": "cb-text",
+      "settings": {
+        "width": "normal",
+        "alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "style": "classic"
+      },
+      "blocks": {
+        "body": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Orders within United Arab Emirates</strong></p><p>Orders are processed within 10-15 working days of receiving a notification and shipped via courier at a standard rate of AED 30.</p><p>Due to high demand during a sale period, please allow 15-20 business days for delivery.</p><p>*Duration* does not include shipping time, shipping in UAE requires another 1-2 days once the order has been dispatched from CAS.</p><p>Cash on delivery accepted (no extra charge)</p><p><br>A tracking number will be received by the customer after the order has been shipped from our side.</p><p><strong>International Orders</strong></p><p>Your location is no barrier, we deliver worldwide.</p><p>Orders are processed within 10 working days of receiving a payment.<br>NO CASH ON DELIVERY AVAILABLE.</p><p><br>*Duration* does not include shipping time, shipping internationally requires another 3-7 days (depending on destination) once the order has been dispatched from CAS.</p><p>The ETA for receiving any order internationally is 10-17 days (depending on custom clearance procedures).</p><p>A tracking number will be received by the customer after the order has been shipped from our side.</p><p><br><strong>Shipping Costs</strong></p><p>Standard rate of AED 30 for all cities across UAE (Abu Dhabi, Ajman, Dubai, Sharjah, UAQ, Ras Al Khaimah, Fujairah). For international deliveries, shipping costs are calculated during checkout based on weight, dimensions and destination of the items in the order.</p><p>Payment for shipping will be collected with the purchase. This price will be the final price for shipping cost to the customer.</p><p><br><strong>Delivery Terms</strong></p><p><br><strong>Transit Time Domestically</strong><br>In general, domestic shipments are in transit for 1 - 2 days.</p><p><strong>Transit time Internationally</strong><br>Generally, orders shipped internationally are in transit for 3 - 7 days.</p><p><strong>Dispatch time</strong><br>Orders are usually dispatched within 10-12 business days of confirmation of order. We operate Saturday - Thursday during standard business hours (9am - 5pm), except on Friday and national holidays during which Crystal Abaya Studio will be closed. In these instances, we take steps to ensure shipment delays will be kept to a minimum.</p><p><strong>Change Of Delivery Address</strong><br>For change of delivery address requests, we are able to change the address at any time only before the order has been dispatched.</p><p><br><strong>Delivery Time Exceeded</strong><br>If delivery time has exceeded the forecasted time, please contact us through our email <a href=\"mailto:info@casbasics.com\">info@casbasics.com</a> so that we can conduct an investigation.</p><p><strong>Tracking Notifications</strong><br>Upon dispatch, customers will receive a tracking link from which they will be able to follow the progress of their shipment based on the latest updates made available by the shipping provider.</p><p><strong>Parcels Damaged In Transit</strong><br>If you find a parcel is damaged in-transit, if possible, please reject the parcel from the courier and get in touch with us. If the parcel has been delivered without you being present, please email us at <a href=\"mailto:info@casbasics.com\">info@casbasics.com</a>.</p><p><strong>Sales Tax</strong><br>Sales tax has already been applied to the price of the goods as displayed on the website.</p><p><strong>Import Duties &amp; Taxes</strong><br>Please note that, CAS Abaya is not responsible for any customs duties or import taxes on international orders. Any such charges are the responsibility of the recipient.</p><p><br><strong>Customer Service</strong><br>For all customer service enquiries, please email us at <a href=\"mailto:info@casbasics.com\">info@casbasics.com</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "body"
+      ]
+    }
+  },
+  "order": [
+    "title",
+    "content"
+  ]
+}
