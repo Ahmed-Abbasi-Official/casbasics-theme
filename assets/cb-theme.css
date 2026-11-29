@@ -7533,7 +7533,7 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
 }
 
 .cb-loader__logo {
-  width: var(--cb-loader-logo, 40px);
+  width: var(--cb-loader-logo, 140px);
   animation: cb-loader-pulse 2s ease-in-out infinite;
 }
 

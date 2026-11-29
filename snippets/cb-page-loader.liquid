@@ -8,15 +8,15 @@
   <div
     class="cb-loader"
     aria-hidden="true"
-    style="--cb-loader-bg: {{ settings.cb_loader_background | default: '#000000' }}; --cb-loader-logo: {{ settings.cb_loader_logo_width | default: 40 }}px;"
+    style="--cb-loader-bg: {{ settings.cb_loader_background | default: '#000000' }}; --cb-loader-logo: {{ settings.cb_loader_logo_width | default: 140 }}px;"
   >
     <div class="cb-loader__logo">
       {%- if settings.cb_loader_logo != blank -%}
-        {{ settings.cb_loader_logo | image_url: width: 300 | image_tag: alt: '', loading: 'eager', class: 'cb-loader__image' }}
+        {{ settings.cb_loader_logo | image_url: width: 600 | image_tag: alt: '', loading: 'eager', class: 'cb-loader__image' }}
       {%- elsif settings.logo_inverse != blank -%}
-        {{ settings.logo_inverse | image_url: width: 300 | image_tag: alt: '', loading: 'eager', class: 'cb-loader__image' }}
+        {{ settings.logo_inverse | image_url: width: 600 | image_tag: alt: '', loading: 'eager', class: 'cb-loader__image' }}
       {%- elsif settings.logo != blank -%}
-        {{ settings.logo | image_url: width: 300 | image_tag: alt: '', loading: 'eager', class: 'cb-loader__image cb-loader__image--invert' }}
+        {{ settings.logo | image_url: width: 600 | image_tag: alt: '', loading: 'eager', class: 'cb-loader__image cb-loader__image--invert' }}
       {%- else -%}
         <span class="cb-loader__name">{{ shop.name }}</span>
       {%- endif -%}
