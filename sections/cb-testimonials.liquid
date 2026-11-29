@@ -1,16 +1,29 @@
 {%- doc -%}
-  Customer testimonials grid with Google-style review cards (name, Google badge, stars, date,
-  and full review text with no internal scrollbars). Editable via blocks in the Theme Editor.
+  Customer testimonials slider with Google-style review cards (name, Google badge, stars, date,
+  and full review text with no scrollbars). Editable via blocks in the Theme Editor.
 {%- enddoc -%}
 
 <style>
-  .cb-testimonials__grid {
-    display: grid;
-    grid-template-columns: repeat(var(--cb-t-cols, 3), minmax(0, 1fr));
+  .cb-testimonials__slider {
+    position: relative;
+  }
+
+  .cb-testimonials__viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .cb-testimonials__track {
+    display: flex;
+    align-items: stretch;
     gap: 20px;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
   }
 
   .cb-testimonial-card {
+    flex: 0 0 calc((100% - (var(--cb-t-cols, 3) - 1) * 20px) / var(--cb-t-cols, 3));
+    box-sizing: border-box;
     background: var(--cb-t-card-bg, #ffffff);
     border: 1px solid #e6e6e6;
     border-radius: 4px;
@@ -80,19 +93,92 @@
     overflow: visible;
   }
 
+  .cb-testimonials__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .cb-testimonials__arrow:hover:not(:disabled) {
+    background: #f9fafb;
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .cb-testimonials__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .cb-testimonials__arrow--prev {
+    left: -19px;
+  }
+
+  .cb-testimonials__arrow--next {
+    right: -19px;
+  }
+
+  .cb-testimonials__arrow svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .cb-testimonials__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .cb-testimonials__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d1d5db;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .cb-testimonials__dot.is-active {
+    background: #1f2937;
+    transform: scale(1.2);
+  }
+
+  @media screen and (max-width: 1360px) {
+    .cb-testimonials__arrow--prev {
+      left: 8px;
+    }
+
+    .cb-testimonials__arrow--next {
+      right: 8px;
+    }
+  }
+
   @media screen and (max-width: 990px) {
-    .cb-testimonials__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .cb-testimonial-card {
+      flex: 0 0 calc((100% - 20px) / 2);
     }
   }
 
   @media screen and (max-width: 640px) {
-    .cb-testimonials__grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
-
     .cb-testimonial-card {
+      flex: 0 0 100%;
       padding: 18px 20px;
     }
   }
@@ -104,53 +190,196 @@
 >
   <div class="cb-container">
     {%- if section.blocks.size > 0 -%}
-      <div class="cb-testimonials__grid">
-        {%- for block in section.blocks -%}
-          {%- assign rating = block.settings.rating | default: 5 -%}
-          <article class="cb-testimonial-card" {{ block.shopify_attributes }}>
-            <div class="cb-testimonial-card__header">
-              <div class="cb-testimonial-card__meta">
-                {%- if block.settings.author != blank -%}
-                  <h3 class="cb-testimonial-card__author">{{ block.settings.author | escape }}</h3>
-                {%- endif -%}
+      <cb-testimonials-slider
+        class="cb-testimonials__slider"
+        data-cols="{{ section.settings.columns | default: 3 }}"
+        {% if section.settings.autoplay %}data-autoplay{% endif %}
+      >
+        <div class="cb-testimonials__viewport" data-t-viewport>
+          <div class="cb-testimonials__track" data-t-track>
+            {%- for block in section.blocks -%}
+              {%- assign rating = block.settings.rating | default: 5 -%}
+              <article class="cb-testimonial-card" data-t-card {{ block.shopify_attributes }}>
+                <div class="cb-testimonial-card__header">
+                  <div class="cb-testimonial-card__meta">
+                    {%- if block.settings.author != blank -%}
+                      <h3 class="cb-testimonial-card__author">{{ block.settings.author | escape }}</h3>
+                    {%- endif -%}
 
-                <div class="cb-testimonial-card__stars" role="img" aria-label="{{ rating }} out of 5 stars">
-                  {%- for star in (1..5) -%}
-                    <svg
-                      class="cb-testimonial-card__star{% if star > rating %} cb-testimonial-card__star--empty{% endif %}"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2.25l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.31l-5.91 3.1 1.13-6.57L2.45 9.19l6.6-.96L12 2.25z"/>
+                    <div class="cb-testimonial-card__stars" role="img" aria-label="{{ rating }} out of 5 stars">
+                      {%- for star in (1..5) -%}
+                        <svg
+                          class="cb-testimonial-card__star{% if star > rating %} cb-testimonial-card__star--empty{% endif %}"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 2.25l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.31l-5.91 3.1 1.13-6.57L2.45 9.19l6.6-.96L12 2.25z"/>
+                        </svg>
+                      {%- endfor -%}
+                    </div>
+
+                    {%- if block.settings.date != blank -%}
+                      <p class="cb-testimonial-card__date">{{ block.settings.date | escape }}</p>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if section.settings.show_google_icon -%}
+                    <svg class="cb-testimonial-card__google" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                      <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
                     </svg>
-                  {%- endfor -%}
+                  {%- endif -%}
                 </div>
 
-                {%- if block.settings.date != blank -%}
-                  <p class="cb-testimonial-card__date">{{ block.settings.date | escape }}</p>
+                {%- if block.settings.text != blank -%}
+                  <p class="cb-testimonial-card__text">{{ block.settings.text | escape }}</p>
                 {%- endif -%}
-              </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        </div>
 
-              {%- if section.settings.show_google_icon -%}
-                <svg class="cb-testimonial-card__google" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-                </svg>
-              {%- endif -%}
-            </div>
+        <button type="button" class="cb-testimonials__arrow cb-testimonials__arrow--prev" data-t-prev aria-label="Previous testimonials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button type="button" class="cb-testimonials__arrow cb-testimonials__arrow--next" data-t-next aria-label="Next testimonials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
 
-            {%- if block.settings.text != blank -%}
-              <p class="cb-testimonial-card__text">{{ block.settings.text | escape }}</p>
-            {%- endif -%}
-          </article>
-        {%- endfor -%}
-      </div>
+        <div class="cb-testimonials__dots" data-t-dots aria-label="Slide pagination"></div>
+      </cb-testimonials-slider>
     {%- endif -%}
   </div>
 </div>
+
+<script>
+  if (!customElements.get('cb-testimonials-slider')) {
+    customElements.define('cb-testimonials-slider', class extends HTMLElement {
+      connectedCallback() {
+        this.viewport = this.querySelector('[data-t-viewport]');
+        this.track = this.querySelector('[data-t-track]');
+        this.cards = Array.from(this.querySelectorAll('[data-t-card]'));
+        this.prevBtn = this.querySelector('[data-t-prev]');
+        this.nextBtn = this.querySelector('[data-t-next]');
+        this.dotsWrap = this.querySelector('[data-t-dots]');
+        this.index = 0;
+        this.timer = null;
+        this.touchStartX = 0;
+
+        if (!this.track || this.cards.length === 0) return;
+
+        this.prevBtn?.addEventListener('click', () => this.go(this.index - 1));
+        this.nextBtn?.addEventListener('click', () => this.go(this.index + 1));
+
+        this.viewport?.addEventListener('touchstart', (e) => {
+          this.touchStartX = e.touches[0].clientX;
+          this.stopAutoplay();
+        }, { passive: true });
+
+        this.viewport?.addEventListener('touchend', (e) => {
+          const diff = this.touchStartX - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 40) {
+            this.go(this.index + (diff > 0 ? 1 : -1));
+          }
+          this.startAutoplay();
+        }, { passive: true });
+
+        this.addEventListener('mouseenter', () => this.stopAutoplay());
+        this.addEventListener('mouseleave', () => this.startAutoplay());
+
+        this.onResize = () => this.update();
+        window.addEventListener('resize', this.onResize);
+
+        this.update();
+        this.startAutoplay();
+      }
+
+      disconnectedCallback() {
+        this.stopAutoplay();
+        window.removeEventListener('resize', this.onResize);
+      }
+
+      perView() {
+        const w = window.innerWidth;
+        if (w <= 640) return 1;
+        if (w <= 990) return 2;
+        return Math.min(Number(this.dataset.cols || 3), this.cards.length);
+      }
+
+      maxIndex() {
+        return Math.max(0, this.cards.length - this.perView());
+      }
+
+      go(next) {
+        const max = this.maxIndex();
+        if (max === 0) return;
+        if (next < 0) next = max;
+        else if (next > max) next = 0;
+        this.index = next;
+        this.render();
+      }
+
+      update() {
+        const max = this.maxIndex();
+        if (this.index > max) this.index = max;
+
+        if (this.dotsWrap) {
+          this.dotsWrap.innerHTML = '';
+          if (max > 0) {
+            for (let i = 0; i <= max; i++) {
+              const dot = document.createElement('button');
+              dot.type = 'button';
+              dot.className = 'cb-testimonials__dot';
+              dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+              dot.addEventListener('click', () => this.go(i));
+              this.dotsWrap.appendChild(dot);
+            }
+          }
+        }
+
+        const showNav = max > 0;
+        if (this.prevBtn) this.prevBtn.hidden = !showNav;
+        if (this.nextBtn) this.nextBtn.hidden = !showNav;
+        if (this.dotsWrap) this.dotsWrap.hidden = !showNav;
+
+        this.render();
+      }
+
+      render() {
+        const gap = 20;
+        const cardWidth = this.cards[0]?.getBoundingClientRect().width || 0;
+        const offset = this.index * (cardWidth + gap);
+        this.track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+        if (this.dotsWrap) {
+          Array.from(this.dotsWrap.children).forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === this.index);
+          });
+        }
+      }
+
+      startAutoplay() {
+        if (!this.hasAttribute('data-autoplay') || this.maxIndex() === 0) return;
+        this.stopAutoplay();
+        this.timer = setInterval(() => this.go(this.index + 1), 5000);
+      }
+
+      stopAutoplay() {
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+    });
+  }
+</script>
 
 {% schema %}
 {
@@ -162,11 +391,17 @@
     {
       "type": "range",
       "id": "columns",
-      "label": "Columns on desktop",
+      "label": "Cards visible on desktop",
       "min": 1,
       "max": 4,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-advance slider",
+      "default": true
     },
     {
       "type": "checkbox",
