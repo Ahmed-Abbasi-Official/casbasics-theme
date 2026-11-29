@@ -1651,7 +1651,7 @@
           "settings": {
             "icon": "support.png",
             "title": "Online Support",
-            "text": "<p>For your convenience, we offer online support. Please click on the WhatsApp icon on the website to get in contact with any of our experienced support agents. We are also available on instagram as well as tiktok to answer your queries. An urgent matter? Call us on +971585959872.</p>"
+            "text": "<p>For your convenience, we offer online support. Please click on the WhatsApp icon on the website to get in contact with any of our experienced support agents. We are also available on instagram as well as tiktok to answer your queries. An urgent matter? Call us on +971561736901.</p>"
           }
         },
         "item_why_7": {
@@ -1866,7 +1866,7 @@
           "type": "button",
           "settings": {
             "label": "WhatsApp CAS Office: +971561736901",
-            "link": "https://wa.me/971585959872",
+            "link": "https://wa.me/971561736901",
             "style": "outline",
             "size": "large",
             "shape": "rounded",
@@ -2002,6 +2002,7 @@
       ],
       "settings": {
         "columns": 3,
+        "autoplay": true,
         "show_google_icon": true,
         "star_color": "#f59e0b",
         "card_background": "#ffffff",
