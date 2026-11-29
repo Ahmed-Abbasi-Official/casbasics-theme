@@ -1917,6 +1917,24 @@
     "video_reviews": {
       "type": "cb-testimonials",
       "blocks": {
+        "testimonial_WtDEAY": {
+          "type": "testimonial",
+          "settings": {
+            "author": "Hessa A.",
+            "rating": 5,
+            "date": "11 days ago",
+            "text": "Absolutely love the fabric and tailoring. The custom length fit me perfectly and arrived beautifully packaged."
+          }
+        },
+        "testimonial_KMkHc7": {
+          "type": "testimonial",
+          "settings": {
+            "author": "Hessa A.",
+            "rating": 5,
+            "date": "11 days ago",
+            "text": "Absolutely love the fabric and tailoring. The custom length fit me perfectly and arrived beautifully packaged."
+          }
+        },
         "testimonial_1": {
           "type": "testimonial",
           "settings": {
@@ -1973,6 +1991,8 @@
         }
       },
       "block_order": [
+        "testimonial_WtDEAY",
+        "testimonial_KMkHc7",
         "testimonial_1",
         "testimonial_2",
         "testimonial_3",
