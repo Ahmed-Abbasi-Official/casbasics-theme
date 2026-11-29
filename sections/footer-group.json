@@ -17,7 +17,7 @@
         "menu_main": {
           "type": "menu",
           "settings": {
-            "menu": "footer",
+            "menu": "shop-menu",
             "heading": "Shop",
             "menu_spacing": 7,
             "heading_gap": 20,
