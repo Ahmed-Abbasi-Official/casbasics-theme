@@ -66,10 +66,11 @@
       "settings": {
         "badge_made": "",
         "badge_ready": "",
-        "trust_text": "Trusted by 6000+ Women!",
+        "trust_text": "",
         "trust_link": "shopify://pages/cas-family-reviews",
         "sheila_text": "",
         "sheila_type": "",
+        "available_lengths": "52,54,56,58,60,62",
         "size_chart_page": "abaya-size-chart",
         "size_guide_label": "",
         "floating_label": "",
@@ -165,6 +166,7 @@
       ],
       "settings": {
         "columns": 3,
+        "autoplay": true,
         "show_google_icon": true,
         "star_color": "#f59e0b",
         "card_background": "#ffffff",
