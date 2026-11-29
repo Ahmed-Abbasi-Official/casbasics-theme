@@ -15,12 +15,9 @@
       "type": "header-announcements",
       "blocks": {
         "announcement_1": {
-          "type": "_announcement",
+          "type": "announcement",
           "settings": {
-            "text": "Free Delivery all over UAE",
-            "font": "var(--font-body--family)",
-            "font_size": "0.75rem",
-            "weight": "500"
+            "text": "Free Delivery all over UAE"
           }
         }
       },

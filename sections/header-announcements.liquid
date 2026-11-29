@@ -176,7 +176,21 @@
   "name": "t:names.announcement_bar",
   "blocks": [
     {
-      "type": "_announcement"
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Free Delivery all over UAE"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
     }
   ],
   "enabled_on": {
@@ -257,7 +271,7 @@
       "name": "t:names.announcement_bar",
       "blocks": {
         "announcement_1": {
-          "type": "_announcement"
+          "type": "announcement"
         }
       },
       "block_order": ["announcement_1"]
