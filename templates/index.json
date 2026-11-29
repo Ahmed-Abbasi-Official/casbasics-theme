@@ -338,10 +338,10 @@
           "type": "quote",
           "settings": {
             "publication": "Gulf News",
-            "quote": "<p>CAS Abaya has built its reputation not only through its strong design identity but also through its commitment to ethically minded practices. -- Says <a href=\"https://gulfnews.com/business/corporate-news/cas-abayas-wearhope-campaign-fashion-with-a-purpose-for-humanitarian-aid-1.500355527\" target=\"_blank\" title=\"https://gulfnews.com/business/corporate-news/cas-abayas-wearhope-campaign-fashion-with-a-purpose-for-humanitarian-aid-1.500355527\">Gulf News</a></p>",
+            "quote": "<p>CAS Abaya has built its reputation not only through its strong design identity but also through its commitment to ethically minded&nbsp;</p>",
             "source": "",
-            "link_label": "Read more",
-            "link": "https://gulfnews.com/business/corporate-news/cas-abayas-wearhope-campaign-fashion-with-a-purpose-for-humanitarian-aid-1.500355527"
+            "link_label": "",
+            "link": ""
           }
         },
         "quote_0008": {
@@ -350,7 +350,7 @@
             "publication": "Emirates Woman",
             "quote": "<p>CAS Abaya, The Emirati Brand is redefining what it means to be a premier destination for modest wear in Dubai. Each timeless abaya is uniquely handcrafted using the most premium materials available, and valued craftsmanship -- Says <a href=\"https://emirateswoman.com/16-dubai-abaya-labels-emirati-owned-homegrown-uae-national-day/#:~:text=Discover%20on%20www.casbasics.com\" target=\"_blank\" title=\"https://emirateswoman.com/16-dubai-abaya-labels-emirati-owned-homegrown-uae-national-day/#:~:text=Discover%20on%20www.casbasics.com\">Emirates Woman</a></p>",
             "source": "",
-            "link_label": "Read more",
+            "link_label": "",
             "link": "https://emirateswoman.com/16-dubai-abaya-labels-emirati-owned-homegrown-uae-national-day/#:~:text=Discover%20on%20www.casbasics.com"
           }
         },
