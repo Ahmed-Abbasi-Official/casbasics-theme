@@ -204,71 +204,6 @@
                           data-option-value
                         >
                         <label class="cb-pdp__value" for="{{ input_id }}">Free Size</label>
-                      {%- elsif option_name_lower contains 'length' -%}
-                        {%- liquid
-                          assign mf_lengths = product.metafields.custom.lengths.value
-                          assign allowed_str = ''
-                          if mf_lengths != blank
-                            for l in mf_lengths
-                              assign l_str = l | append: '' | strip
-                              if l_str != blank
-                                assign allowed_str = allowed_str | append: '|' | append: l_str | append: '|'
-                              endif
-                            endfor
-                          elsif section.settings.available_lengths != blank
-                            assign raw_lengths = section.settings.available_lengths | split: ','
-                            for l in raw_lengths
-                              assign l_str = l | strip
-                              if l_str != blank
-                                assign allowed_str = allowed_str | append: '|' | append: l_str | append: '|'
-                              endif
-                            endfor
-                          endif
-
-                          assign selected_length = ''
-                          assign first_available_length = ''
-                          assign first_rendered_length = ''
-                          for value in option.values
-                            assign v_str = value | strip
-                            assign v_token = '|' | append: v_str | append: '|'
-                            if allowed_str == '' or allowed_str contains v_token
-                              if first_rendered_length == ''
-                                assign first_rendered_length = v_str
-                              endif
-                              if first_available_length == '' and value.available
-                                assign first_available_length = v_str
-                              endif
-                              if option.selected_value == value and value.available
-                                assign selected_length = v_str
-                              endif
-                            endif
-                          endfor
-                          if selected_length == ''
-                            assign selected_length = first_available_length | default: first_rendered_length
-                          endif
-                        -%}
-                        {%- for value in option.values -%}
-                          {%- assign v_str = value | strip -%}
-                          {%- assign v_token = '|' | append: v_str | append: '|' -%}
-                          {%- if allowed_str == '' or allowed_str contains v_token -%}
-                            {%- assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
-                            <input
-                              class="cb-pdp__value-input visually-hidden"
-                              type="radio"
-                              id="{{ input_id }}"
-                              name="cb-option-{{ section.id }}-{{ option_index }}"
-                              value="{{ value | escape }}"
-                              {% if v_str == selected_length %}
-                                checked
-                              {% endif %}
-                              {% unless value.available %}
-                                disabled
-                              {% endunless %}
-                              data-option-value
-                            >
-                            <label class="cb-pdp__value{% unless value.available %} is-unavailable{% endunless %}" for="{{ input_id }}">{{ value }}</label>
-                          {%- endif -%}
-                        {%- endfor -%}
                       {%- else -%}
                         {%- for value in option.values -%}
                           {%- assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
@@ -558,13 +493,6 @@
     { "type": "text", "id": "sheila_text", "label": "Sheila note", "default": "Paired with its sheila." },
     { "type": "text", "id": "sheila_type", "label": "Show sheila note for product type", "info": "Leave empty to show it on every product" },
     { "type": "header", "content": "Size guide" },
-    {
-      "type": "text",
-      "id": "available_lengths",
-      "label": "Available lengths (comma separated)",
-      "info": "Filters the Length (in) variant pills. Leave blank to show all lengths from the product's variants. Can also be overridden per product via the custom.lengths metafield.",
-      "default": "52,54,56,58,60,62"
-    },
     { "type": "page", "id": "size_chart_page", "label": "Size chart page" },
     { "type": "text", "id": "size_guide_label", "label": "Size guide link", "default": "Size guide" },
     { "type": "text", "id": "floating_label", "label": "Floating tab", "info": "Fixed on the right edge, opens the size chart. Leave empty to hide", "default": "📏 Size Chart" },

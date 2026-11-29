@@ -6186,9 +6186,7 @@ a.cb-loyalty-card:hover {
 
 .cb-pdp__value.is-unavailable {
   text-decoration: line-through;
-  opacity: 0.45;
-  cursor: not-allowed;
-  pointer-events: none;
+  opacity: 0.6;
 }
 
 .cb-pdp__form-body {

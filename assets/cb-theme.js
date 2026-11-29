@@ -961,7 +961,6 @@ class CbProduct extends HTMLElement {
     if (!this.groups.length) return;
     this.groups.forEach((group) => group.addEventListener('change', () => this.updateVariant()));
     this.markAvailability();
-    this.updateVariant();
   }
 
   selectedOptions() {
@@ -1010,9 +1009,7 @@ class CbProduct extends HTMLElement {
         const choice = [...selected];
         choice[index] = input.value;
         const match = this.variants.find((v) => v.options.every((value, i) => value === choice[i]));
-        const unavailable = !match || !match.available;
-        input.disabled = unavailable;
-        input.nextElementSibling?.classList.toggle('is-unavailable', unavailable);
+        input.nextElementSibling?.classList.toggle('is-unavailable', !match || !match.available);
       });
     });
   }
