@@ -1,0 +1,122 @@
+{%- doc -%}
+  Product Reviews section (#product-reviews) powered by Judge.me (app blocks or widget metafield),
+  styled to match the Casbasics theme (Montserrat, #F0EEE9, #0B0B0B, rounded pills) with
+  Product aggregateRating JSON-LD schema for SEO. No reviews are hardcoded.
+{%- enddoc -%}
+
+{%- liquid
+  assign rating_obj = product.metafields.reviews.rating.value
+  assign rating_val = rating_obj.rating | plus: 0
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+-%}
+
+<section
+  id="product-reviews"
+  class="cb-section cb-product-reviews"
+  style="{% render 'cb-section-style', settings: section.settings %} scroll-margin-top: {{ section.settings.scroll_offset | default: 90 }}px;"
+>
+  <div class="cb-container">
+    {%- if section.settings.heading != blank -%}
+      <div class="cb-product-reviews__head">
+        <h2 class="cb-heading">{{ section.settings.heading | escape }}</h2>
+        {%- if rating_count > 0 -%}
+          <p class="cb-product-reviews__meta">
+            <span class="cb-product-reviews__stars" aria-hidden="true">★</span>
+            <strong>{{ rating_val | round: 1 }}</strong>
+            <span>({{ rating_count }} {{ rating_count | pluralize: 'review', 'reviews' }})</span>
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign has_app_block = false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        {%- assign has_app_block = true -%}
+        <div class="cb-product-reviews__app" {{ block.shopify_attributes }}>
+          {% render block %}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- unless has_app_block -%}
+      <div
+        id="judgeme_product_reviews"
+        class="jdgm-widget jdgm-review-widget"
+        data-product-title="{{ product.title | escape }}"
+        data-id="{{ product.id }}"
+      >
+        {{ product.metafields.judgeme.widget }}
+      </div>
+
+      {%- if product.metafields.judgeme.widget == blank -%}
+        <div class="cb-product-reviews__empty">
+          <p class="cb-product-reviews__empty-title">Customer Reviews</p>
+          <p class="cb-product-reviews__empty-text">
+            Reviews are managed via Judge.me. Install Judge.me Product Reviews from the Shopify App Store and enable its App Embed (or add the Judge.me Review Widget block to this section) in Theme Customize.
+          </p>
+        </div>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+</section>
+
+{%- if rating_count > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "url": {{ shop.url | append: product.url | json }},
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ rating_val | round: 1 | json }},
+        "reviewCount": {{ rating_count | json }},
+        "bestRating": 5,
+        "worstRating": 1
+      }
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "tag": "div",
+  "class": "cb-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "range",
+      "id": "scroll_offset",
+      "label": "Sticky header scroll offset",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 92
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#f0eee9" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0b" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reviews"
+    }
+  ]
+}
+{% endschema %}

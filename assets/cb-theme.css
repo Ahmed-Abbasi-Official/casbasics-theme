@@ -11245,3 +11245,88 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
     content: none !important;
   }
 }
+
+/* --- Product Reviews (#product-reviews) & Judge.me theme styling --- */
+.cb-product-reviews {
+  font-family: var(--font-body--family);
+  color: var(--cb-fg, #0b0b0b);
+}
+
+.cb-product-reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cb-product-reviews__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.cb-product-reviews__stars {
+  color: #f59e0b;
+}
+
+.cb-product-reviews__empty {
+  padding: 28px;
+  border: 1px solid rgba(11, 11, 11, 0.12);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.cb-product-reviews__empty-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cb-product-reviews__empty-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.cb-product-reviews .jdgm-rev-widg {
+  font-family: var(--font-body--family) !important;
+  color: #0b0b0b !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.cb-product-reviews .jdgm-write-rev-link,
+.cb-product-reviews .jdgm-submit-rev {
+  background: #0b0b0b !important;
+  color: #ffffff !important;
+  border: 1px solid #0b0b0b !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  font-weight: 500 !important;
+}
+
+.cb-product-reviews .jdgm-rev {
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 11, 0.08) !important;
+  border-radius: 12px;
+  padding: 18px 20px !important;
+  margin-bottom: 14px !important;
+}
+
+.cb-product-reviews .jdgm-histogram__bar-content {
+  background: #0b0b0b !important;
+}
+
+.cb-product-reviews .jdgm-star {
+  color: #f59e0b !important;
+}
+
+.cb-product-reviews .jdgm-rev__pic-img {
+  border-radius: 8px;
+  object-fit: cover;
+}
