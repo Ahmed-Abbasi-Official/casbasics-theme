@@ -1502,7 +1502,7 @@
         "button_000j": {
           "type": "button",
           "settings": {
-            "label": "Read more",
+            "label": "",
             "link": "shopify://pages/about-us",
             "style": "solid",
             "size": "small",
