@@ -12,8 +12,8 @@
     "hero_bestsellers": {
       "type": "cb-hero-bestsellers",
       "settings": {
-        "image": "shopify://shop_images/Gemini_Generated_Image_jd1zgejd1zgejd1z.jpg",
-        "image_mobile": "shopify://shop_images/Gemini_Generated_Image_fddat8fddat8fdda.jpg",
+        "image": "shopify://shop_images/WhatsApp_Image_2026-11-30_at_12.32.55_AM.jpg",
+        "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-30_at_12.30.03_AM.jpg",
         "height": "large",
         "overlay_opacity": 5,
         "text_color": "#ffffff",
@@ -338,7 +338,7 @@
           "type": "quote",
           "settings": {
             "publication": "Gulf News",
-            "quote": "<p>CAS Abaya has built its reputation not only through its strong design identity but also through its commitment to ethically minded&nbsp;</p>",
+            "quote": "<p>Saif Abaya has built its reputation not only through its strong design identity but also through its commitment to ethically minded&nbsp;</p>",
             "source": "",
             "link_label": "",
             "link": ""
@@ -358,9 +358,9 @@
           "type": "quote",
           "settings": {
             "publication": "Khaleej Times",
-            "quote": "<p>CAS Abaya believes that beauty lies in the intersection of tradition and modernity, and their abayas epitomise this ethos, blending contemporary designs with timeless elegance -- Says <a href=\"https://www.khaleejtimes.com/kt-network/crystal-abaya-studio-your-sustainable-online-abaya-store\" target=\"_blank\" title=\"https://www.khaleejtimes.com/kt-network/crystal-abaya-studio-your-sustainable-online-abaya-store\">Khaleej Times</a></p>",
+            "quote": "<p>Saif Abaya believes that beauty lies in the intersection of tradition and modernity, and their abayas epitomise this ethos, blending contemporary designs.&nbsp;</p>",
             "source": "",
-            "link_label": "Read more",
+            "link_label": "",
             "link": "https://www.khaleejtimes.com/kt-network/crystal-abaya-studio-your-sustainable-online-abaya-store"
           }
         }
@@ -1487,7 +1487,7 @@
         "heading_000h": {
           "type": "heading",
           "settings": {
-            "heading": "<strong>Crystal Abaya Studio | Shop Abayas Online Dubai | UAE</strong>",
+            "heading": "<strong>Saif Abaya | Shop Abayas Online Dubai | UAE</strong>",
             "size": "compact",
             "show_line": true
           }
@@ -1651,7 +1651,7 @@
           "settings": {
             "icon": "support.png",
             "title": "Online Support",
-            "text": "<p>For your convenience, we offer online support. Please click on the WhatsApp icon on the website to get in contact with any of our experienced support agents. We are also available on instagram as well as tiktok to answer your queries. An urgent matter? Call us on +971585959872.</p>"
+            "text": "<p>For your convenience, we offer online support. Please click on the WhatsApp icon on the website to get in contact with any of our experienced support agents. We are also available on instagram as well as tiktok to answer your queries. An urgent matter? Call us on +971561736901.</p>"
           }
         },
         "item_why_7": {
@@ -1659,7 +1659,7 @@
           "settings": {
             "icon": "payment.png",
             "title": "Flexible Payment",
-            "text": "<p>Saif Abaya accepts Visa,, and Mastercard for online payments.An easy installment plan for you. Cash on Delivery option is available.</p>"
+            "text": "<p>Saif Abaya accepts Visa, and Mastercard for online payments. Cash on Delivery option is available.</p>"
           }
         },
         "item_why_8": {
@@ -1674,7 +1674,7 @@
           "type": "item",
           "settings": {
             "icon": "donation.png",
-            "title": "AED 10 donation every month",
+            "title": "AED 20 donation every month",
             "text": "<p>Every abaya sold helps fuel a meaningful AED 20 donation to Red Crescent every month! #saifabayaWearHope</p>"
           }
         }
@@ -1866,7 +1866,7 @@
           "type": "button",
           "settings": {
             "label": "WhatsApp CAS Office: +971561736901",
-            "link": "https://wa.me/971585959872",
+            "link": "https://wa.me/971561736901",
             "style": "outline",
             "size": "large",
             "shape": "rounded",
@@ -1917,14 +1917,31 @@
     "video_reviews": {
       "type": "cb-testimonials",
       "blocks": {
+        "testimonial_WtDEAY": {
+          "type": "testimonial",
+          "settings": {
+            "author": "Hessa A.",
+            "rating": 5,
+            "date": "11 days ago",
+            "text": "Absolutely love the fabric and tailoring. The custom length fit me perfectly and arrived beautifully packaged."
+          }
+        },
+        "testimonial_KMkHc7": {
+          "type": "testimonial",
+          "settings": {
+            "author": "Hessa A.",
+            "rating": 5,
+            "date": "11 days ago",
+            "text": "Absolutely love the fabric and tailoring. The custom length fit me perfectly and arrived beautifully packaged."
+          }
+        },
         "testimonial_1": {
           "type": "testimonial",
           "settings": {
             "author": "Hessa A.",
             "rating": 5,
             "date": "11 days ago",
-            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again.",
-            "image_url": "https://images.loox.io/uploads/2026/11/23/5kXv0HJg9_HPR-IDLWPL_orig_thumb.jpg"
+            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again."
           }
         },
         "testimonial_2": {
@@ -1933,8 +1950,7 @@
             "author": "Sarah S.",
             "rating": 5,
             "date": "2 weeks ago",
-            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time.",
-            "image_url": "https://images.loox.io/uploads/2026/11/16/w9lNKBfxqd_v44KHgAMTD_orig_thumb.jpg"
+            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time."
           }
         },
         "testimonial_3": {
@@ -1943,8 +1959,7 @@
             "author": "Maha O.",
             "rating": 5,
             "date": "a month ago",
-            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it.",
-            "image_url": "https://images.loox.io/uploads/2026/11/15/0LoicijY7_Wf4UBu1Jsx_orig_thumb.jpg"
+            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it."
           }
         },
         "testimonial_4": {
@@ -1953,8 +1968,7 @@
             "author": "Analyn R.",
             "rating": 5,
             "date": "a month ago",
-            "text": "Beautiful packaging and attention to detail. The Grape Lace Abaya feels luxurious and lightweight even in warm weather.",
-            "image_url": "https://images.loox.io/uploads/2026/11/13/2z3DlTOjp_67lXJB1WqP_orig_thumb.jpg"
+            "text": "Beautiful packaging and attention to detail. The Grape Lace Abaya feels luxurious and lightweight even in warm weather."
           }
         },
         "testimonial_5": {
@@ -1963,8 +1977,7 @@
             "author": "Aylin C.",
             "rating": 5,
             "date": "2 months ago",
-            "text": "I was amazed by how quickly they customized my sleeves and length at no extra cost. Truly a customer-first brand.",
-            "image_url": "https://images.loox.io/uploads/2026/11/5/VFx1-6iuW_xv5mvjw3Mx_orig_thumb.jpg"
+            "text": "I was amazed by how quickly they customized my sleeves and length at no extra cost. Truly a customer-first brand."
           }
         },
         "testimonial_6": {
@@ -1973,12 +1986,13 @@
             "author": "Fatima A.",
             "rating": 5,
             "date": "2 months ago",
-            "text": "Every abaya I have purchased from CAS looks timeless and holds up wonderfully after multiple wears. Highly recommended.",
-            "image_url": "https://images.loox.io/uploads/2026/10/18/G1QVc6B9P_AZrrCbLk0_orig_thumb.jpg"
+            "text": "Every abaya I have purchased from CAS looks timeless and holds up wonderfully after multiple wears. Highly recommended."
           }
         }
       },
       "block_order": [
+        "testimonial_WtDEAY",
+        "testimonial_KMkHc7",
         "testimonial_1",
         "testimonial_2",
         "testimonial_3",
@@ -1988,14 +2002,14 @@
       ],
       "settings": {
         "columns": 3,
+        "autoplay": true,
         "show_google_icon": true,
         "star_color": "#f59e0b",
         "card_background": "#ffffff",
         "background_color": "",
         "text_color": "",
         "padding_top": 12,
-        "padding_bottom": 60,
-        "show_images": true
+        "padding_bottom": 60
       }
     },
     "faq": {
@@ -2049,7 +2063,7 @@
           "type": "item",
           "settings": {
             "question": "Can I make adjustments to an abaya?",
-            "answer": "<p>Yes, it is possible to make adjustments to an abaya. Please contact our team through&nbsp;<a href=\"https://api.whatsapp.com/send/?phone=971585959872&text&type=phone_number&app_absent=0\" target=\"_blank\" title=\"https://api.whatsapp.com/send/?phone=971585959872&text&type=phone_number&app_absent=0\">WhatsApp</a>&nbsp;to discuss the details and place your order.</p>"
+            "answer": "<p>Yes, it is possible to make adjustments to an abaya. Please contact our team through&nbsp;<a href=\"https://api.whatsapp.com/send/?phone=971561736901&text&type=phone_number&app_absent=0\" target=\"_blank\" title=\"https://api.whatsapp.com/send/?phone=971561736901&text&type=phone_number&app_absent=0\">WhatsApp</a>&nbsp;to discuss the details and place your order.</p>"
           }
         },
         "item_faq_4": {
