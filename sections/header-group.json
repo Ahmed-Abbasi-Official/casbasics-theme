@@ -11,6 +11,31 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "announcement_bar": {
+      "type": "header-announcements",
+      "blocks": {
+        "announcement_1": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Free Delivery all over UAE",
+            "font": "var(--font-body--family)",
+            "font_size": "0.75rem",
+            "weight": "500"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_1"
+      ],
+      "settings": {
+        "speed": 5,
+        "section_width": "full-width",
+        "background_color": "#0b0b0b",
+        "divider_width": 0,
+        "padding-block-start": 8,
+        "padding-block-end": 8
+      }
+    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -111,6 +136,7 @@
     }
   },
   "order": [
+    "announcement_bar",
     "header_section",
     "countdown_bar"
   ]

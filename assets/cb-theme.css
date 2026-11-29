@@ -11270,3 +11270,15 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
   }
 }
 
+
+/* --- Sticky Announcement Bar above navbar --- */
+#header-group > .shopify-section:has(> .announcement-bar) {
+  position: sticky;
+  top: 0;
+  z-index: calc(var(--layer-menu-drawer, 10) + 1);
+}
+
+#header-group:has(> .shopify-section > .announcement-bar) > .header-section:has(> #header-component[sticky='always']),
+#header-group:has(> .shopify-section > .announcement-bar) > .header-section:has(> #header-component[sticky='scroll-up'][data-sticky-state='active']) {
+  top: 34px;
+}
