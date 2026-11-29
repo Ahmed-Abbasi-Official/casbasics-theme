@@ -28,12 +28,14 @@
         "announcement_1"
       ],
       "settings": {
-        "speed": 5,
-        "section_width": "full-width",
+        "show_bar": true,
+        "marquee_speed": "medium",
+        "show_separator": true,
+        "separator": "✦",
+        "uppercase": false,
         "background_color": "#0b0b0b",
-        "divider_width": 0,
-        "padding-block-start": 8,
-        "padding-block-end": 8
+        "text_color": "#ffffff",
+        "divider_width": 0
       }
     },
     "header_section": {

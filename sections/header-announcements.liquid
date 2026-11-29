@@ -1,128 +1,173 @@
-{% if section.blocks.size > 1 %}
-  <script
-    src="{{ 'announcement-bar.js' | asset_url }}"
-    type="module"
-    fetchpriority="low"
-  ></script>
-{% endif %}
+{%- if section.settings.show_bar and section.blocks.size > 0 -%}
+  {%- liquid
+    assign bg_color = section.settings.background_color | default: '#0b0b0b'
+    assign fg_color = section.settings.text_color | default: '#ffffff'
+    assign duration = '24s'
+    case section.settings.marquee_speed
+      when 'slow'
+        assign duration = '36s'
+      when 'fast'
+        assign duration = '14s'
+    endcase
+    assign sep = section.settings.separator | default: '✦'
+  -%}
 
-{% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+  {%- capture marquee_items -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.text != blank -%}
+        <span class="cb-marquee-bar__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a class="cb-marquee-bar__link" href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+          {%- else -%}
+            <span>{{ block.settings.text }}</span>
+          {%- endif -%}
+        </span>
+        {%- if section.settings.show_separator -%}
+          <span class="cb-marquee-bar__sep" aria-hidden="true">{{ sep | escape }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
 
-<div class="section-background color-custom-{{ section.id }}"></div>
-<aside
-  class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
-  style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
->
-  {% liquid
-    assign autoplay = false
-    assign show_arrows = false
-    if section.blocks.size > 1
-      assign autoplay = true
-      assign show_arrows = true
-    endif
-  %}
-
-  <announcement-bar-component
-    class="announcement-bar__slider"
-    {% if autoplay == true %}
-      autoplay="{{ section.settings.speed }}" aria-live="polite"
-    {% endif %}
-  >
-    {% if show_arrows %}
-      {% render 'slideshow-arrows', icon_style: 'chevron' %}
-    {% endif %}
-
-    <div class="announcement-bar__slides">
-      {% content_for 'blocks' %}
-    </div>
-  </announcement-bar-component>
-</aside>
+  {%- if marquee_items != blank -%}
+    <aside
+      class="announcement-bar cb-marquee-bar{% if section.settings.uppercase %} cb-marquee-bar--upper{% endif %}"
+      aria-label="Announcement"
+      style="--cb-ab-bg: {{ bg_color }}; --cb-ab-fg: {{ fg_color }}; --cb-ab-speed: {{ duration }}; --border-bottom-width: {{ section.settings.divider_width | default: 0 }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
+    >
+      <div class="cb-marquee-bar__viewport">
+        <div class="cb-marquee-bar__track">
+          <div class="cb-marquee-bar__group">
+            {%- for r in (1..4) -%}
+              {{ marquee_items }}
+            {%- endfor -%}
+          </div>
+          <div class="cb-marquee-bar__group" aria-hidden="true">
+            {%- for r in (1..4) -%}
+              {{ marquee_items }}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </aside>
+  {%- endif -%}
+{%- endif -%}
 
 {% stylesheet %}
-  .announcement-bar {
-    border-block-end: var(--border-bottom-width) solid var(--color-border);
-  }
-
-  .announcement-bar__slider {
+  .cb-marquee-bar {
+    width: 100%;
+    min-height: 48px;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    position: relative;
-
-    @media screen and (max-width: 749px) {
-      grid-column: 1 / -1;
-    }
+    background-color: var(--cb-ab-bg, #0b0b0b);
+    color: var(--cb-ab-fg, #ffffff);
+    border-block-end: var(--border-bottom-width, 0px) solid var(--color-border, transparent);
+    overflow: hidden;
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
   }
 
-  .announcement-bar__slides {
-    display: grid;
-    grid: [stack] auto / [stack] auto;
-    width: calc(100% - var(--button-size) * 2);
-    max-width: 680px;
-    margin-inline: auto;
+  .cb-marquee-bar--upper {
+    text-transform: uppercase;
   }
 
-  .announcement-bar__slides > * {
-    grid-area: stack;
+  .cb-marquee-bar__viewport {
+    width: 100%;
+    overflow: hidden;
   }
 
-  .announcement-bar__slide {
-    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
-    content-visibility: visible;
-
-    &[aria-hidden='true'] {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-
-  .announcement-bar__slider slideshow-arrows {
-    padding: 0;
-    mix-blend-mode: normal;
-  }
-
-  .announcement-bar__slider slideshow-arrows .slideshow-control {
-    color: var(--color-foreground);
-  }
-
-  .announcement-bar__slider .slideshow-control {
+  .cb-marquee-bar__track {
     display: flex;
-    padding: 0;
-    width: var(--button-size);
-    height: var(--button-size);
+    width: max-content;
+    will-change: transform;
+    animation: cb-marquee-ltr var(--cb-ab-speed, 24s) linear infinite;
+  }
+
+  .cb-marquee-bar:hover .cb-marquee-bar__track {
+    animation-play-state: paused;
+  }
+
+  .cb-marquee-bar__group {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    opacity: 1;
-    animation: none;
+    flex-shrink: 0;
+  }
 
-    @media screen and (min-width: 750px) {
-      --slideshow-control-offset: calc((var(--button-size) - var(--icon-size-xs)) / 2);
+  .cb-marquee-bar__item {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding-inline: 18px;
+  }
 
-      .section--page-width &.slideshow-control--previous {
-        transform: translateX(var(--slideshow-control-offset));
-      }
+  .cb-marquee-bar__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cb-marquee-bar__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cb-marquee-bar__sep {
+    opacity: 0.7;
+    padding-inline: 6px;
+    user-select: none;
+  }
+
+  @keyframes cb-marquee-ltr {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
     }
   }
 
-  .announcement-bar__slider .slideshow-control .svg-wrapper {
-    width: var(--icon-size-xs);
-    height: var(--icon-size-xs);
+  @keyframes cb-marquee-rtl {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
   }
 
-  /* Prevent text descenders from being clipped by inherited slideshow-styles */
-  .announcement-bar__slide {
-    place-content: center;
-    overflow: visible;
-    min-width: 0;
+  [dir='rtl'] .cb-marquee-bar__track {
+    animation-name: cb-marquee-rtl;
   }
 
-  .announcement-bar__text:first-child {
-    margin: 0;
+  @media screen and (max-width: 749px) {
+    .cb-marquee-bar {
+      min-height: 40px;
+      font-size: 14px;
+    }
+
+    .cb-marquee-bar__item {
+      padding-inline: 14px;
+    }
   }
 
-  .announcement-bar__link {
-    position: absolute;
-    inset: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .cb-marquee-bar__track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .cb-marquee-bar__group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .cb-marquee-bar__group {
+      justify-content: center;
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
   }
 {% endstylesheet %}
 
@@ -139,39 +184,55 @@
   },
   "settings": [
     {
-      "type": "range",
-      "id": "speed",
-      "label": "t:settings.scroll_speed",
-      "min": 2,
-      "max": 10,
-      "default": 5,
-      "unit": "sec"
-    },
-    {
-      "type": "header",
-      "content": "t:content.appearance"
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show announcement bar",
+      "default": true
     },
     {
       "type": "select",
-      "id": "section_width",
-      "label": "t:settings.section_width",
+      "id": "marquee_speed",
+      "label": "Scroll speed",
       "options": [
-        {
-          "value": "page-width",
-          "label": "t:options.page"
-        },
-        {
-          "value": "full-width",
-          "label": "t:options.full"
-        }
+        { "value": "slow", "label": "Slow" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "fast", "label": "Fast" }
       ],
-      "default": "page-width"
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator",
+      "label": "Show separator",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Separator",
+      "default": "✦"
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase",
+      "label": "Uppercase text",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
     },
     {
       "type": "color",
       "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "label": "Background color",
+      "default": "#0b0b0b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
     },
     {
       "type": "range",
@@ -189,30 +250,6 @@
       "label": "t:settings.divider_color",
       "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.divider_width > 0 }}"
-    },
-    {
-      "type": "header",
-      "content": "t:content.padding"
-    },
-    {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 15
-    },
-    {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 15
     }
   ],
   "presets": [

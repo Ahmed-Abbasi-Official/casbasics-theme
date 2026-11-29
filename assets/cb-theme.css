@@ -11280,5 +11280,12 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
 
 #header-group:has(> .shopify-section > .announcement-bar) > .header-section:has(> #header-component[sticky='always']),
 #header-group:has(> .shopify-section > .announcement-bar) > .header-section:has(> #header-component[sticky='scroll-up'][data-sticky-state='active']) {
-  top: 34px;
+  top: 48px;
+}
+
+@media screen and (max-width: 749px) {
+  #header-group:has(> .shopify-section > .announcement-bar) > .header-section:has(> #header-component[sticky='always']),
+  #header-group:has(> .shopify-section > .announcement-bar) > .header-section:has(> #header-component[sticky='scroll-up'][data-sticky-state='active']) {
+    top: 40px;
+  }
 }
