@@ -78,13 +78,17 @@
             class="variant-option"
             data-testid="variant-option-single"
           >
-            {{- product_option.name | escape -}}
-            <span
-              class="variant-option__swatch-value"
-              data-testid="variant-option-single-value"
-            >
-              {{- product_option.selected_value -}}
-            </span>
+            <span>{{- product_option.name | escape -}}</span>
+            <div class="cb-pdp__values cb-pdp__values--single">
+              <span
+                class="cb-pdp__single-chip"
+                data-testid="variant-option-single-value"
+                aria-label="{{ product_option.name | escape }}: {{ product_option.selected_value | escape }}"
+                aria-current="true"
+              >
+                {{- product_option.selected_value -}}
+              </span>
+            </div>
           </div>
         {%- elsif variant_style == 'swatch' or block_settings.variant_style == 'buttons' -%}
           <fieldset

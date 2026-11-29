@@ -213,19 +213,30 @@
                         </button>
                       {%- endif -%}
                     </div>
-                    <div class="cb-pdp__values">
-                      {%- if option_name_lower == 'size' -%}
+                    <div class="cb-pdp__values{% if option_name_lower == 'size' or option.values.size == 1 %} cb-pdp__values--single{% endif %}">
+                      {%- if option_name_lower == 'size' or option.values.size == 1 -%}
                         {%- assign input_id = section.id | append: '-' | append: option_index | append: '-0' -%}
+                        {%- if option_name_lower == 'size' -%}
+                          {%- assign single_label = 'Free Size' -%}
+                        {%- else -%}
+                          {%- assign single_label = option.selected_value | default: option.values.first -%}
+                        {%- endif -%}
                         <input
                           class="cb-pdp__value-input visually-hidden"
                           type="radio"
                           id="{{ input_id }}"
                           name="cb-option-{{ section.id }}-{{ option_index }}"
                           value="{{ option.selected_value | default: option.values.first | escape }}"
+                          tabindex="-1"
+                          aria-hidden="true"
                           checked
                           data-option-value
                         >
-                        <span class="cb-pdp__free-size">Free Size</span>
+                        <span
+                          class="cb-pdp__single-chip"
+                          aria-label="{{ option.name | escape }}: {{ single_label | escape }}"
+                          aria-current="true"
+                        >{{ single_label | escape }}</span>
                       {%- elsif option_name_lower contains 'length' -%}
                         {%- liquid
                           assign mf_lengths = product.metafields.custom.lengths.value
@@ -321,9 +332,13 @@
                       </button>
                     {%- endif -%}
                   </div>
-                  <div class="cb-pdp__values">
+                  <div class="cb-pdp__values cb-pdp__values--single">
                     <input type="hidden" name="properties[Size]" value="Free Size">
-                    <span class="cb-pdp__free-size">Free Size</span>
+                    <span
+                      class="cb-pdp__single-chip"
+                      aria-label="Size: Free Size"
+                      aria-current="true"
+                    >Free Size</span>
                   </div>
                 </div>
               {%- endunless -%}
