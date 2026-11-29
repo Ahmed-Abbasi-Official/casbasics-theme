@@ -395,6 +395,7 @@
         "press_1": {
           "type": "column",
           "settings": {
+            "image": "shopify://shop_images/emirati_times_report_on_cas_abaya-dubai.avif",
             "heading": "",
             "text": "<p>CAS Abaya has built its reputation not only through its strong design identity but also through its commitment to ethically minded practices. -- Says Gulf News</p>",
             "link_label": "View article",
@@ -404,6 +405,7 @@
         "press_2": {
           "type": "column",
           "settings": {
+            "image": "shopify://shop_images/gulf_today_by_Al_khaleej_ae_about_Cas_abaya.avif",
             "heading": "",
             "text": "<p>CAS Abaya, The Emirati Brand is redefining what it means to be a premier destination for modest wear in Dubai. Each timeless abaya is uniquely handcrafted using the most premium materials available, and valued craftsmanship -- Says Emirates Woman</p>",
             "link_label": "View article",
@@ -413,6 +415,7 @@
         "press_3": {
           "type": "column",
           "settings": {
+            "image": "shopify://shop_images/Amarat_ul_youm.avif",
             "heading": "",
             "text": "<p>CAS Abaya believes that beauty lies in the intersection of tradition and modernity, and their abayas epitomise this ethos, blending contemporary designs with timeless elegance -- Says Khaleej Times</p>",
             "link_label": "View article",
@@ -422,6 +425,7 @@
         "press_4": {
           "type": "column",
           "settings": {
+            "image": "shopify://shop_images/Untitled_design_16.avif",
             "heading": "",
             "text": "<p>In an industry where trends change quickly and consumer choices often feel transactional, CAS Abaya continues to redefine what it means to wear modest fashion with intention -- Says UAE News 247</p>",
             "link_label": "View article",
