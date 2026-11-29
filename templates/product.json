@@ -128,161 +128,50 @@
       }
     },
     "video_reviews": {
-      "type": "cb-video-reviews",
+      "type": "cb-testimonials",
       "blocks": {
-        "reel_1": {
-          "type": "reel",
+        "testimonial_1": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Hessa A.",
-            "verified": true,
+            "author": "Hessa A.",
             "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
+            "date": "11 days ago",
+            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again."
           }
         },
-        "reel_2": {
-          "type": "reel",
+        "testimonial_2": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Sarah S.",
-            "verified": true,
+            "author": "Sarah S.",
             "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
+            "date": "2 weeks ago",
+            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time."
           }
         },
-        "reel_3": {
-          "type": "reel",
+        "testimonial_3": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Maha O.",
-            "verified": true,
+            "author": "Maha O.",
             "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_4": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Analyn R.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_5": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Aylin C.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_6": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Farwa F.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_7": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Fatema A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_8": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Hafsah U.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_10": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Afroze Faisal S.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
-          }
-        },
-        "reel_11": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "preview_url": "",
-            "poster_url": "",
-            "name": "Aisha A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#a8a8a8",
-            "alt": ""
+            "date": "a month ago",
+            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it."
           }
         }
       },
       "block_order": [
-        "reel_1",
-        "reel_2",
-        "reel_3",
-        "reel_4",
-        "reel_5",
-        "reel_6",
-        "reel_7",
-        "reel_8",
-        "reel_10",
-        "reel_11"
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
       ],
       "settings": {
-        "autoplay": true,
-        "show_name": true,
-        "show_rating": true,
-        "show_arrows_mobile": false,
-        "radius": 16,
+        "columns": 3,
+        "show_google_icon": true,
+        "star_color": "#f59e0b",
+        "card_background": "#ffffff",
         "background_color": "",
         "text_color": "",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 12,
+        "padding_bottom": 48
       }
     },
     "comparison": {

@@ -1,0 +1,266 @@
+{%- doc -%}
+  Customer testimonials grid with Google-style review cards (name, Google badge, stars, date,
+  and full review text with no internal scrollbars). Editable via blocks in the Theme Editor.
+{%- enddoc -%}
+
+<style>
+  .cb-testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cb-t-cols, 3), minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cb-testimonial-card {
+    background: var(--cb-t-card-bg, #ffffff);
+    border: 1px solid #e6e6e6;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .cb-testimonial-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .cb-testimonial-card__meta {
+    min-width: 0;
+  }
+
+  .cb-testimonial-card__author {
+    margin: 0 0 4px;
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f2937;
+  }
+
+  .cb-testimonial-card__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--cb-t-star, #f59e0b);
+  }
+
+  .cb-testimonial-card__star {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .cb-testimonial-card__star--empty {
+    color: #d1d5db;
+  }
+
+  .cb-testimonial-card__date {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: #8c8c8c;
+  }
+
+  .cb-testimonial-card__google {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .cb-testimonial-card__text {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b5563;
+    overflow: visible;
+  }
+
+  @media screen and (max-width: 990px) {
+    .cb-testimonials__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    .cb-testimonials__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .cb-testimonial-card {
+      padding: 18px 20px;
+    }
+  }
+</style>
+
+<div
+  class="cb-section cb-testimonials"
+  style="{% render 'cb-section-style', settings: section.settings %} --cb-t-cols: {{ section.settings.columns | default: 3 }}; --cb-t-star: {{ section.settings.star_color | default: '#f59e0b' }}; --cb-t-card-bg: {{ section.settings.card_background | default: '#ffffff' }};"
+>
+  <div class="cb-container">
+    {%- if section.blocks.size > 0 -%}
+      <div class="cb-testimonials__grid">
+        {%- for block in section.blocks -%}
+          {%- assign rating = block.settings.rating | default: 5 -%}
+          <article class="cb-testimonial-card" {{ block.shopify_attributes }}>
+            <div class="cb-testimonial-card__header">
+              <div class="cb-testimonial-card__meta">
+                {%- if block.settings.author != blank -%}
+                  <h3 class="cb-testimonial-card__author">{{ block.settings.author | escape }}</h3>
+                {%- endif -%}
+
+                <div class="cb-testimonial-card__stars" role="img" aria-label="{{ rating }} out of 5 stars">
+                  {%- for star in (1..5) -%}
+                    <svg
+                      class="cb-testimonial-card__star{% if star > rating %} cb-testimonial-card__star--empty{% endif %}"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2.25l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.31l-5.91 3.1 1.13-6.57L2.45 9.19l6.6-.96L12 2.25z"/>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+
+                {%- if block.settings.date != blank -%}
+                  <p class="cb-testimonial-card__date">{{ block.settings.date | escape }}</p>
+                {%- endif -%}
+              </div>
+
+              {%- if section.settings.show_google_icon -%}
+                <svg class="cb-testimonial-card__google" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                </svg>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.text != blank -%}
+              <p class="cb-testimonial-card__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "cb-section-wrapper",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_google_icon",
+      "label": "Show Google icon",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#f59e0b"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Section background" },
+    { "type": "color", "id": "text_color", "label": "Text" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer name",
+          "default": "Hessa A."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date / time ago",
+          "default": "11 days ago"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Testimonial",
+          "default": "Absolutely love the fabric and tailoring. The custom length fit me perfectly and arrived beautifully packaged."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "author": "Hessa A.",
+            "rating": 5,
+            "date": "11 days ago",
+            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "author": "Sarah S.",
+            "rating": 5,
+            "date": "2 weeks ago",
+            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "author": "Maha O.",
+            "rating": 5,
+            "date": "a month ago",
+            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

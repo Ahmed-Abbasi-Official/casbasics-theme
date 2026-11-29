@@ -1915,302 +1915,80 @@
       }
     },
     "video_reviews": {
-      "type": "cb-video-reviews",
+      "type": "cb-testimonials",
       "blocks": {
-        "reel_01": {
-          "type": "reel",
+        "testimonial_1": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/01699c1070a950097e03dff824d3eadf/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/23/01699c1070a950097e03dff824d3eadf_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/23/5kXv0HJg9_HPR-IDLWPL_orig_thumb.jpg",
-            "name": "Hessa A.",
-            "verified": true,
+            "author": "Hessa A.",
             "rating": 5,
-            "color": "#a8a8a8",
-            "alt": "Customer video review of C 2096-01 Ice Blue Amira Abaya"
+            "date": "11 days ago",
+            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again."
           }
         },
-        "reel_02": {
-          "type": "reel",
+        "testimonial_2": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/45048632edba0e8788e74004b8317157/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/16/45048632edba0e8788e74004b8317157_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/16/w9lNKBfxqd_v44KHgAMTD_orig_thumb.jpg",
-            "name": "Sarah S.",
-            "verified": true,
+            "author": "Sarah S.",
             "rating": 5,
-            "color": "#a87898",
-            "alt": "Customer video review of C 2324-02 Violet Dantel Abaya"
+            "date": "2 weeks ago",
+            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time."
           }
         },
-        "reel_03": {
-          "type": "reel",
+        "testimonial_3": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/c9c97ec145503fcec43310ff7bbb8cf7/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/15/c9c97ec145503fcec43310ff7bbb8cf7_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/15/0LoicijY7_Wf4UBu1Jsx_orig_thumb.jpg",
-            "name": "Maha O.",
-            "verified": true,
+            "author": "Maha O.",
             "rating": 5,
-            "color": "#282828",
-            "alt": "Customer video review of C 2755 Black Floral Crystal Lace Abaya"
+            "date": "a month ago",
+            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it."
           }
         },
-        "reel_04": {
-          "type": "reel",
+        "testimonial_4": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/ea8ccf0ae9d261eba8ba456a2531214c/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/13/ea8ccf0ae9d261eba8ba456a2531214c_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/13/2z3DlTOjp_67lXJB1WqP_orig_thumb.jpg",
-            "name": "Analyn R.",
-            "verified": true,
+            "author": "Analyn R.",
             "rating": 5,
-            "color": "#b8a898",
-            "alt": "Customer video review of C 1446 Grape Lace Abaya"
+            "date": "a month ago",
+            "text": "Beautiful packaging and attention to detail. The Grape Lace Abaya feels luxurious and lightweight even in warm weather."
           }
         },
-        "reel_05": {
-          "type": "reel",
+        "testimonial_5": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/1b3ed6b1a15fef1d1e0f76ed8beaf4e5/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/5/1b3ed6b1a15fef1d1e0f76ed8beaf4e5_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/5/VFx1-6iuW_xv5mvjw3Mx_orig_thumb.jpg",
-            "name": "Aylin C.",
-            "verified": true,
+            "author": "Aylin C.",
             "rating": 5,
-            "color": "#181818",
-            "alt": "Customer video review of C 2758 Black Beaded Lace Abaya"
+            "date": "2 months ago",
+            "text": "I was amazed by how quickly they customized my sleeves and length at no extra cost. Truly a customer-first brand."
           }
         },
-        "reel_06": {
-          "type": "reel",
+        "testimonial_6": {
+          "type": "testimonial",
           "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/d19eda38a1600b8da168ae15d1df968a/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/4/d19eda38a1600b8da168ae15d1df968a_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/4/4M7vc8kbL_u24URUBFDu_orig_thumb.jpg",
-            "name": "Farwa F.",
-            "verified": true,
+            "author": "Fatima A.",
             "rating": 5,
-            "color": "#282828",
-            "alt": "Customer video review of C 2139 Black Work Abaya"
-          }
-        },
-        "reel_07": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/b5eddbc3f6d5c89a2679e29d1fe003b1/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/4/b5eddbc3f6d5c89a2679e29d1fe003b1_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/4/JHtA5-p07__3KY0u_JHS_orig_thumb.jpg",
-            "name": "Fatema A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#383838",
-            "alt": "Customer video review of C Pleated Green Abaya Coat"
-          }
-        },
-        "reel_08": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/d7df63a3bfa22183d553ee03b4729114/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/3/d7df63a3bfa22183d553ee03b4729114_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/3/_8AyP3rGt_C-QocZsxq1_orig_thumb.jpg",
-            "name": "Hafsah U.",
-            "verified": true,
-            "rating": 5,
-            "color": "#181818",
-            "alt": "Customer video review of C 008 Premium Black Under Abaya Dress"
-          }
-        },
-        "reel_09": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/15fcdd2a1a0f30f988ad193d8291fd9d/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/11/1/15fcdd2a1a0f30f988ad193d8291fd9d_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/11/1/gEVzjJXip_rcaCNySRTO_orig_thumb.jpg",
-            "name": "Afroze Faisal S.",
-            "verified": true,
-            "rating": 5,
-            "color": "#4898b8",
-            "alt": "Customer video review of C 2711 Sapphire Blue Beaded Abaya"
-          }
-        },
-        "reel_10": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/2845fda588c5ed0e64e6aa2c2a806d51/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/30/2845fda588c5ed0e64e6aa2c2a806d51_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/30/8LUb9dn8z_ARWuymcU8_orig_thumb.jpg",
-            "name": "Aisha A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#080808",
-            "alt": "Customer video review of C 2494 Black Crystal Lace Abaya"
-          }
-        },
-        "reel_11": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/42830240c1f7ea2dafc8c60965cb8a1e/downloads/default.mp4",
-            "preview_url": "",
-            "poster_url": "https://images.loox.io/uploads/2026/10/29/BW_saD_W__eSCXobKD6_orig_thumb.jpg",
-            "name": "Azeema A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#282828",
-            "alt": "Customer video review of C 0181 Black Abaya"
-          }
-        },
-        "reel_12": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/fd3c001c015946920270576990f16729/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/26/fd3c001c015946920270576990f16729_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/26/XMV8xkFt3_ssSyaXUCi_orig_thumb.jpg",
-            "name": "Aysha A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#181818",
-            "alt": "Customer video review of C 1973-01 Dark Purple Beaded Abaya"
-          }
-        },
-        "reel_13": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/e111a12b102a97913ebf843de5cf0105/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/25/e111a12b102a97913ebf843de5cf0105_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/25/9gThMzzzG_feZirAeHXJ_orig_thumb.jpg",
-            "name": "Amal A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#181818",
-            "alt": "Customer video review of C 2081 Black Floral Printed Abaya"
-          }
-        },
-        "reel_14": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/36850e85cd0fb595212e7512da87c40d/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/25/36850e85cd0fb595212e7512da87c40d_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/26/Xug_srvPP_inlcZDj4ff_orig_thumb.jpg",
-            "name": "Shaikha A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#080808",
-            "alt": "Customer video review of C 2686 Black Crystal Lace Abaya"
-          }
-        },
-        "reel_15": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/43d03a59996749f137dba5735444f4f7/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/24/43d03a59996749f137dba5735444f4f7_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/24/GIhf0aFue_pV3MfnU3i_orig_thumb.jpg",
-            "name": "Maha O.",
-            "verified": true,
-            "rating": 5,
-            "color": "#584838",
-            "alt": "Customer video review of C 2614 Rose Crimson Printed Abaya"
-          }
-        },
-        "reel_16": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/2ca8593c0b5d30e65eb483925a134906/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/22/2ca8593c0b5d30e65eb483925a134906_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/22/dV1yExlUi_-yXXEcY9l_orig_thumb.jpg",
-            "name": "Faheema P.",
-            "verified": true,
-            "rating": 5,
-            "color": "#b8b8a8",
-            "alt": "Customer video review of C 008 Premium Black Under Abaya Dress"
-          }
-        },
-        "reel_17": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/455ad22b4dde1e30b020f036588bc467/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/21/455ad22b4dde1e30b020f036588bc467_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/21/SUpq_dSA6_r9LjVoABn_orig_thumb.jpg",
-            "name": "Rakshana M.",
-            "verified": true,
-            "rating": 5,
-            "color": "#282828",
-            "alt": "Customer video review of C 2689 Black Lace Abaya"
-          }
-        },
-        "reel_18": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/084326292727d5b5eadcf71ab71acf42/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/18/084326292727d5b5eadcf71ab71acf42_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/18/G1QVc6B9P_AZrrCbLk0_orig_thumb.jpg",
-            "name": "Fatima A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#181818",
-            "alt": "Customer video review of C 2665-01 Black White Floral Lace Abaya"
-          }
-        },
-        "reel_19": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/49ca4832c68fd107a7dcb70d1f1ab354/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/15/49ca4832c68fd107a7dcb70d1f1ab354_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/15/TWLwF82UK_voETmhCgH_orig_thumb.jpg",
-            "name": "Hessa A.",
-            "verified": true,
-            "rating": 5,
-            "color": "#787878",
-            "alt": "Customer video review of C 0882 Dark Purple Abaya"
-          }
-        },
-        "reel_20": {
-          "type": "reel",
-          "settings": {
-            "video_url": "https://customer-1tlorv0cm1pl7e9c.cloudflarestream.com/32be498f77033c0817266df462ba883d/downloads/default.mp4",
-            "preview_url": "https://images.loox.io/uploads/video-preview/2026/10/13/32be498f77033c0817266df462ba883d_mid.mp4",
-            "poster_url": "https://images.loox.io/uploads/2026/10/13/Gv4PdkKXM_OwukRMzAQ_orig_thumb.jpg",
-            "name": "Jiwon P.",
-            "verified": true,
-            "rating": 5,
-            "color": "#282828",
-            "alt": "Customer video review of C-Black-Work-Abaya-58"
+            "date": "2 months ago",
+            "text": "Every abaya I have purchased from CAS looks timeless and holds up wonderfully after multiple wears. Highly recommended."
           }
         }
       },
       "block_order": [
-        "reel_01",
-        "reel_02",
-        "reel_03",
-        "reel_04",
-        "reel_05",
-        "reel_06",
-        "reel_07",
-        "reel_08",
-        "reel_09",
-        "reel_10",
-        "reel_11",
-        "reel_12",
-        "reel_13",
-        "reel_14",
-        "reel_15",
-        "reel_16",
-        "reel_17",
-        "reel_18",
-        "reel_19",
-        "reel_20"
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4",
+        "testimonial_5",
+        "testimonial_6"
       ],
-      "disabled": true,
       "settings": {
-        "autoplay": true,
-        "show_name": true,
-        "show_rating": true,
-        "show_arrows_mobile": false,
-        "radius": 16,
+        "columns": 3,
+        "show_google_icon": true,
+        "star_color": "#f59e0b",
+        "card_background": "#ffffff",
         "background_color": "",
         "text_color": "",
-        "padding_top": 2,
-        "padding_bottom": 0
+        "padding_top": 12,
+        "padding_bottom": 60
       }
     },
     "faq": {
