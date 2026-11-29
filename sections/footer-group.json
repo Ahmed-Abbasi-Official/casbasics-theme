@@ -38,7 +38,7 @@
         "menu_footer": {
           "type": "menu",
           "settings": {
-            "menu": "footer",
+            "menu": "help",
             "heading": "Help",
             "menu_spacing": 7,
             "heading_gap": 20,
