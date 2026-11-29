@@ -183,8 +183,23 @@
           {%- form 'product', product, class: 'cb-pdp__form' -%}
             <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
 
-            {%- unless product.has_only_default_variant -%}
-              <div class="cb-pdp__options">
+            {%- liquid
+              assign has_size_option = false
+              assign has_length_option = false
+              unless product.has_only_default_variant
+                for option in product.options_with_values
+                  assign opt_lower = option.name | downcase | strip
+                  if opt_lower == 'size'
+                    assign has_size_option = true
+                  elsif opt_lower contains 'length'
+                    assign has_length_option = true
+                  endif
+                endfor
+              endunless
+            -%}
+
+            <div class="cb-pdp__options">
+              {%- unless product.has_only_default_variant -%}
                 {%- for option in product.options_with_values -%}
                   {%- assign option_index = forloop.index0 -%}
                   {%- assign option_name_lower = option.name | downcase | strip -%}
@@ -293,8 +308,71 @@
                     </div>
                   </div>
                 {%- endfor -%}
-              </div>
-            {%- endunless -%}
+              {%- endunless -%}
+
+              {%- unless has_size_option -%}
+                <div class="cb-pdp__option">
+                  <div class="cb-pdp__option-head cb-pdp__option-head--first">
+                    <span class="cb-pdp__option-name">Size</span>
+                    {%- if section.settings.size_guide_label != blank -%}
+                      <button type="button" class="cb-pdp__size-guide" data-size-chart-open aria-controls="CbSizeChart-{{ section.id }}">
+                        <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><rect x="26.2" y="82.7" width="203.6" height="90.5" rx="8" transform="rotate(-45 128 128)" fill="none" stroke="currentColor" stroke-width="16"/><path d="m132 60 32 32M96 96l32 32M60 132l32 32" stroke="currentColor" stroke-width="16"/></svg>
+                        <span>{{ section.settings.size_guide_label }}</span>
+                      </button>
+                    {%- endif -%}
+                  </div>
+                  <div class="cb-pdp__values">
+                    <input type="hidden" name="properties[Size]" value="Free Size">
+                    <span class="cb-pdp__free-size">Free Size</span>
+                  </div>
+                </div>
+              {%- endunless -%}
+
+              {%- unless has_length_option -%}
+                {%- liquid
+                  assign mf_lengths = product.metafields.custom.lengths.value
+                  assign fallback_lengths = ''
+                  if mf_lengths != blank
+                    for l in mf_lengths
+                      assign l_str = l | append: '' | strip
+                      if l_str != blank
+                        if fallback_lengths != ''
+                          assign fallback_lengths = fallback_lengths | append: ','
+                        endif
+                        assign fallback_lengths = fallback_lengths | append: l_str
+                      endif
+                    endfor
+                  else
+                    assign fallback_lengths = section.settings.available_lengths | default: '52,54,56,58,60,62'
+                  endif
+                  assign fallback_list = fallback_lengths | split: ','
+                -%}
+                {%- if fallback_list.size > 0 -%}
+                  <div class="cb-pdp__option" role="radiogroup" aria-labelledby="CbOption-{{ section.id }}-length">
+                    <div class="cb-pdp__option-head">
+                      <span class="cb-pdp__option-name" id="CbOption-{{ section.id }}-length">Length (in)</span>
+                    </div>
+                    <div class="cb-pdp__values">
+                      {%- for raw_l in fallback_list -%}
+                        {%- assign l_val = raw_l | strip -%}
+                        {%- if l_val != blank -%}
+                          {%- assign input_id = section.id | append: '-prop-length-' | append: forloop.index0 -%}
+                          <input
+                            class="cb-pdp__value-input visually-hidden"
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="properties[Length (in)]"
+                            value="{{ l_val | escape }}"
+                            {% if forloop.first %}checked{% endif %}
+                          >
+                          <label class="cb-pdp__value" for="{{ input_id }}">{{ l_val }}</label>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endunless -%}
+            </div>
 
             <div class="cb-pdp__form-body">
               {%- if ready_to_wear -%}
@@ -426,6 +504,9 @@
                   case block.settings.source
                     when 'description'
                       assign body = product.description
+                      if body == blank
+                        assign body = block.settings.content
+                      endif
                     when 'size_chart'
                       if size_page != blank
                         assign body = size_page.content
