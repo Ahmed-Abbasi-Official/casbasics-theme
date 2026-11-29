@@ -961,6 +961,7 @@ class CbProduct extends HTMLElement {
     if (!this.groups.length) return;
     this.groups.forEach((group) => group.addEventListener('change', () => this.updateVariant()));
     this.markAvailability();
+    this.updateVariant();
   }
 
   selectedOptions() {
