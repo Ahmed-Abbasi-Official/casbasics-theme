@@ -114,6 +114,19 @@
     "cb_free_shipping_threshold": 999,
     "cb_free_shipping_message": "Spend [amount] AED more for FREE Shipping (UAE only).",
     "cb_free_shipping_success": "You qualify for FREE shipping!",
+    "sections": {
+      "whatsapp-widget": {
+        "type": "whatsapp-widget",
+        "settings": {
+          "enable": true,
+          "phone": "971561736901",
+          "message": "Hi, I need help with an abaya.",
+          "label": "Chat with us",
+          "position": "right",
+          "color": "#25d366"
+        }
+      }
+    },
     "content_for_index": [],
     "color_palette": {
       "background": "#f0eee9",
