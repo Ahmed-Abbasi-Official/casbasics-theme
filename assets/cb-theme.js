@@ -1016,6 +1016,37 @@ class CbProduct extends HTMLElement {
     });
   }
 
+  async refreshCartDrawer(root) {
+    const [sectionRes, cartRes] = await Promise.all([
+      fetch(`${root}?section_id=cart-drawer-section`, { credentials: 'same-origin' }),
+      fetch(`${root}cart.js`, { headers: { Accept: 'application/json' }, credentials: 'same-origin' }),
+    ]);
+
+    if (sectionRes.ok) {
+      const html = await sectionRes.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const nextComp = doc.querySelector('theme-drawer#cart-drawer cart-drawer-component');
+      const curComp = document.querySelector('theme-drawer#cart-drawer cart-drawer-component');
+      if (nextComp && curComp) {
+        curComp.innerHTML = nextComp.innerHTML;
+      } else {
+        const nextSection = doc.querySelector('#shopify-section-cart-drawer-section');
+        const curSection = document.querySelector('#shopify-section-cart-drawer-section');
+        if (nextSection && curSection) curSection.innerHTML = nextSection.innerHTML;
+      }
+    }
+
+    if (cartRes.ok) {
+      const cart = await cartRes.json();
+      document.querySelectorAll('.cart-bubble__text-count').forEach((el) => {
+        el.textContent = cart.item_count > 99 ? '99+' : String(cart.item_count);
+      });
+      document.querySelectorAll('.cart-bubble').forEach((el) => {
+        el.classList.toggle('visually-hidden', cart.item_count === 0);
+      });
+    }
+  }
+
   async addToCart(event) {
     event.preventDefault();
     if (!this.form || !this.form.reportValidity()) return;
@@ -1033,11 +1064,7 @@ class CbProduct extends HTMLElement {
       });
       if (!response.ok) throw new Error('add failed');
 
-      const cartItems = document.querySelector('cart-items-component');
-      if (cartItems) {
-        await customElements.whenDefined('cart-items-component');
-        await cartItems.fetchCartData();
-      }
+      await this.refreshCartDrawer(root);
 
       const drawer = document.querySelector('theme-drawer#cart-drawer');
       if (drawer?.open) {
@@ -1099,11 +1126,7 @@ class CbProduct extends HTMLElement {
           });
           if (!response.ok) throw new Error('add failed');
           button.classList.add('is-added');
-          const cartItems = document.querySelector('cart-items-component');
-          if (cartItems) {
-            await customElements.whenDefined('cart-items-component');
-            await cartItems.fetchCartData();
-          }
+          await this.refreshCartDrawer(window.Shopify?.routes?.root || '/');
           const drawer = document.querySelector('theme-drawer#cart-drawer');
           if (drawer?.open) drawer.open();
           document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
