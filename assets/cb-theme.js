@@ -917,6 +917,7 @@ class CbProduct extends HTMLElement {
       });
     }
 
+    this.form?.addEventListener('submit', (event) => this.addToCart(event));
     this.querySelector('[data-buy-now]')?.addEventListener('click', (event) => this.buyNow(event.currentTarget));
   }
 
@@ -1015,6 +1016,45 @@ class CbProduct extends HTMLElement {
     });
   }
 
+  async addToCart(event) {
+    event.preventDefault();
+    if (!this.form || !this.form.reportValidity()) return;
+    const addBtn = this.querySelector('[data-add-button]');
+    if (addBtn) {
+      addBtn.classList.add('is-loading');
+      addBtn.disabled = true;
+    }
+    try {
+      const root = window.Shopify?.routes?.root || '/';
+      const response = await fetch(`${root}cart/add.js`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(this.form),
+      });
+      if (!response.ok) throw new Error('add failed');
+
+      const cartItems = document.querySelector('cart-items-component');
+      if (cartItems) {
+        await customElements.whenDefined('cart-items-component');
+        await cartItems.fetchCartData();
+      }
+
+      const drawer = document.querySelector('theme-drawer#cart-drawer');
+      if (drawer?.open) {
+        drawer.open();
+      } else {
+        window.location.href = `${root}cart`;
+      }
+    } catch {
+      this.form.submit();
+    } finally {
+      if (addBtn) {
+        addBtn.classList.remove('is-loading');
+        addBtn.disabled = false;
+      }
+    }
+  }
+
   async buyNow(button) {
     if (!this.form) return;
     if (!this.form.reportValidity()) return;
@@ -1059,6 +1099,13 @@ class CbProduct extends HTMLElement {
           });
           if (!response.ok) throw new Error('add failed');
           button.classList.add('is-added');
+          const cartItems = document.querySelector('cart-items-component');
+          if (cartItems) {
+            await customElements.whenDefined('cart-items-component');
+            await cartItems.fetchCartData();
+          }
+          const drawer = document.querySelector('theme-drawer#cart-drawer');
+          if (drawer?.open) drawer.open();
           document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
           setTimeout(() => button.classList.remove('is-added'), 2500);
         } catch {
