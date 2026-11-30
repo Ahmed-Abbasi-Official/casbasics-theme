@@ -1868,61 +1868,61 @@
         "testimonial_1": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/23/5kXv0HJg9_HPR-IDLWPL_orig_thumb.jpg",
             "author": "Hessa A.",
             "rating": 5,
             "date": "11 days ago",
-            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again.",
-            "image_url": "https://images.loox.io/uploads/2026/11/23/5kXv0HJg9_HPR-IDLWPL_orig_thumb.jpg"
+            "text": "The fabric quality and drape are unmatched. I ordered a custom length and it fit me effortlessly right out of the box. Will definitely order again."
           }
         },
         "testimonial_2": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/16/w9lNKBfxqd_v44KHgAMTD_orig_thumb.jpg",
             "author": "Sarah S.",
             "rating": 5,
             "date": "2 weeks ago",
-            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time.",
-            "image_url": "https://images.loox.io/uploads/2026/11/16/w9lNKBfxqd_v44KHgAMTD_orig_thumb.jpg"
+            "text": "Ordered the Violet Dantel Abaya for an event and received so many compliments. Customer service was super helpful with sizing and delivery was right on time."
           }
         },
         "testimonial_3": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/15/0LoicijY7_Wf4UBu1Jsx_orig_thumb.jpg",
             "author": "Maha O.",
             "rating": 5,
             "date": "a month ago",
-            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it.",
-            "image_url": "https://images.loox.io/uploads/2026/11/15/0LoicijY7_Wf4UBu1Jsx_orig_thumb.jpg"
+            "text": "Always my go-to brand for elegant everyday and occasion abayas. The stitching, lace detail, and breathable material make every piece worth it."
           }
         },
         "testimonial_4": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/13/2z3DlTOjp_67lXJB1WqP_orig_thumb.jpg",
             "author": "Analyn R.",
             "rating": 5,
             "date": "a month ago",
-            "text": "Beautiful packaging and attention to detail. The Grape Lace Abaya feels luxurious and lightweight even in warm weather.",
-            "image_url": "https://images.loox.io/uploads/2026/11/13/2z3DlTOjp_67lXJB1WqP_orig_thumb.jpg"
+            "text": "Beautiful packaging and attention to detail. The Grape Lace Abaya feels luxurious and lightweight even in warm weather."
           }
         },
         "testimonial_5": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/11/5/VFx1-6iuW_xv5mvjw3Mx_orig_thumb.jpg",
             "author": "Aylin C.",
             "rating": 5,
             "date": "2 months ago",
-            "text": "I was amazed by how quickly they customized my sleeves and length at no extra cost. Truly a customer-first brand.",
-            "image_url": "https://images.loox.io/uploads/2026/11/5/VFx1-6iuW_xv5mvjw3Mx_orig_thumb.jpg"
+            "text": "I was amazed by how quickly they customized my sleeves and length at no extra cost. Truly a customer-first brand."
           }
         },
         "testimonial_6": {
           "type": "testimonial",
           "settings": {
+            "image_url": "https://images.loox.io/uploads/2026/10/18/G1QVc6B9P_AZrrCbLk0_orig_thumb.jpg",
             "author": "Fatima A.",
             "rating": 5,
             "date": "2 months ago",
-            "text": "Every abaya I have purchased from CAS looks timeless and holds up wonderfully after multiple wears. Highly recommended.",
-            "image_url": "https://images.loox.io/uploads/2026/10/18/G1QVc6B9P_AZrrCbLk0_orig_thumb.jpg"
+            "text": "Every abaya I have purchased from CAS looks timeless and holds up wonderfully after multiple wears. Highly recommended."
           }
         }
       },
@@ -1937,13 +1937,13 @@
       "settings": {
         "columns": 3,
         "show_google_icon": true,
+        "show_images": true,
         "star_color": "#f59e0b",
         "card_background": "#ffffff",
         "background_color": "",
         "text_color": "",
         "padding_top": 12,
-        "padding_bottom": 60,
-        "show_images": true
+        "padding_bottom": 60
       }
     },
     "faq": {
@@ -2229,12 +2229,28 @@
         "padding_top": 60,
         "padding_bottom": 60
       }
+    },
+    "press": {
+      "type": "cb-press",
+      "settings": {
+        "heading": "Featured in",
+        "autoplay": 6,
+        "logo_height": 36,
+        "layout": "band",
+        "rounded": false,
+        "box_color": "rgba(0,0,0,0)",
+        "background_color": "#e7e4e1",
+        "text_color": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     }
   },
   "order": [
     "hero_bestsellers",
     "featured_seasonal",
     "tiles_featured",
+    "press",
     "tiles_fabric",
     "featured_new",
     "featured_premium",
