@@ -98,6 +98,14 @@
     padding-top: 14px;
   }
 
+  [dir='rtl'] .cb-testimonial-card {
+    text-align: right;
+  }
+
+  [dir='rtl'] .cb-testimonials__arrow svg {
+    transform: scaleX(-1);
+  }
+
   .cb-testimonial-card__img {
     width: 100%;
     height: 190px;
@@ -316,7 +324,9 @@
         this.viewport?.addEventListener('touchend', (e) => {
           const diff = this.touchStartX - e.changedTouches[0].clientX;
           if (Math.abs(diff) > 40) {
-            this.go(this.index + (diff > 0 ? 1 : -1));
+            const isRtl = document.documentElement.dir === 'rtl';
+            const step = diff > 0 ? 1 : -1;
+            this.go(this.index + (isRtl ? -step : step));
           }
           this.startAutoplay();
         }, { passive: true });
@@ -386,7 +396,8 @@
         const gap = 20;
         const cardWidth = this.cards[0]?.getBoundingClientRect().width || 0;
         const offset = this.index * (cardWidth + gap);
-        this.track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+        const isRtl = document.documentElement.dir === 'rtl';
+        this.track.style.transform = `translate3d(${isRtl ? offset : -offset}px, 0, 0)`;
 
         if (this.dotsWrap) {
           Array.from(this.dotsWrap.children).forEach((dot, i) => {
