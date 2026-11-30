@@ -1,0 +1,94 @@
+/*
+ * Casbasics RTL layer — loaded only when the storefront language is right-to-left (Arabic).
+ * The custom cb-* CSS already uses start/end (logical) properties, so the layout mirrors by itself;
+ * this file fixes what logical properties can't: Arabic type, icon directions and a few widgets.
+ */
+
+/* 1. Arabic is a joined script: letter-spacing breaks the joins and makes words run wide and overlap */
+html[dir='rtl'] body,
+html[dir='rtl'] body *:not(svg, svg *) {
+  letter-spacing: normal !important;
+}
+
+/* 2. Arabic letters sit taller than Latin ones: the tight Latin line-heights made lines collide */
+html[dir='rtl'] .cb-heading--xl,
+html[dir='rtl'] .cb-hero__title,
+html[dir='rtl'] .cb-banners__heading,
+html[dir='rtl'] .cb-banner__title,
+html[dir='rtl'] .cb-shop-hero--split .cb-shop-hero__heading,
+html[dir='rtl'] .cb-related-card__title,
+html[dir='rtl'] .cb-related-card__price,
+html[dir='rtl'] .resource-list .product-card [class*='text-block--product_title'],
+html[dir='rtl'] .resource-list .product-card [class*='text-block--product_title'] p,
+html[dir='rtl'] .resource-list .product-card product-price,
+html[dir='rtl'] .resource-list .product-card product-price .price,
+html[dir='rtl'] .cb-overlapping .cb-heading,
+html[dir='rtl'] .cb-shop-hero .cb-shop-hero__heading,
+html[dir='rtl'] .cb-banners .cb-banners__heading,
+html[dir='rtl'] .cb-tiles--below .cb-heading,
+html[dir='rtl'] .cb-popup .cb-subheading,
+html[dir='rtl'] .cb-popup .cb-heading,
+html[dir='rtl'] .cb-rtw__card-title,
+html[dir='rtl'] .cb-rtw__card-price {
+  line-height: 1.4 !important;
+}
+
+html[dir='rtl'] body {
+  text-rendering: optimizeLegibility;
+}
+
+/* 3. Fonts that are hard-coded in the custom layer get the Arabic face as a fallback */
+html[dir='rtl'] .cb-rw {
+  font-family: Poppins, 'Tajawal', sans-serif;
+}
+
+html[dir='rtl'] .cb-strip--jost .cb-strip__text {
+  font-family: Jost, 'Tajawal', sans-serif;
+}
+
+html[dir='rtl'] .cb-banners__accent {
+  font-family: 'Reem Kufi', 'Tajawal', sans-serif;
+}
+
+/* 4. Arrows point the reading way: prev/next and "go" arrows flip */
+html[dir='rtl'] .cb-pdp__arrow svg,
+html[dir='rtl'] .cb-qd__arrow svg,
+html[dir='rtl'] .cb-press__arrow,
+html[dir='rtl'] .cb-loyalty-card__arrow,
+html[dir='rtl'] .cb-btn__arrow,
+html[dir='rtl'] .cb-hero__view-all svg {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .cb-locations__arrow-icon--prev {
+  transform: rotate(-90deg);
+}
+
+html[dir='rtl'] .cb-locations__arrow-icon--next {
+  transform: rotate(90deg);
+}
+
+/* 5. Underline hover animation grows from the start of the line */
+html[dir='rtl'] .cb-text--classic .cb-heading a::before {
+  transform-origin: right;
+}
+
+html[dir='rtl'] .cb-text--classic .cb-heading a::after {
+  transform-origin: left;
+}
+
+/* 6. Price slider: the two range thumbs and the fill are positioned left-to-right by script — keep it LTR */
+html[dir='rtl'] .cb-rtw__range {
+  direction: ltr;
+}
+
+/* 7. Video reels carousel is positioned by script from the left — keep the track LTR, text stays Arabic */
+html[dir='rtl'] .cb-reels__viewport {
+  direction: ltr;
+}
+
+html[dir='rtl'] .cb-reels__detail,
+html[dir='rtl'] .cb-reels__name {
+  direction: rtl;
+}

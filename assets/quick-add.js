@@ -352,8 +352,10 @@ export class QuickAddComponent extends Component {
       const slide = track.querySelector('.cb-qd__slide');
       return slide ? slide.getBoundingClientRect().width + 10 : track.clientWidth * 0.85;
     };
-    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    // In Arabic (RTL) the strip starts on the right, so "next" moves left.
+    const dir = () => (getComputedStyle(track).direction === 'rtl' ? -1 : 1);
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step() * dir(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step() * dir(), behavior: 'smooth' }));
   }
 
   /**

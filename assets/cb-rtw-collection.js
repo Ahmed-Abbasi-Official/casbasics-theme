@@ -67,7 +67,10 @@
       const activeChip = chipList?.querySelector('.cb-rtw__chip.is-active');
       if (!chipList || !activeChip || chipList.scrollWidth <= chipList.clientWidth) return;
       const item = activeChip.parentElement;
-      chipList.scrollLeft = Math.max(0, item.offsetLeft - chipList.offsetLeft - (chipList.clientWidth - item.offsetWidth) / 2);
+      /* Measured on screen, so it centres the chip the same way in English (LTR) and Arabic (RTL) */
+      const listBox = chipList.getBoundingClientRect();
+      const itemBox = item.getBoundingClientRect();
+      chipList.scrollBy({ left: itemBox.left + itemBox.width / 2 - (listBox.left + listBox.width / 2) });
     };
     centreChip();
     document.fonts?.ready.then(centreChip);

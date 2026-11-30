@@ -1,3 +1,10 @@
+/* RTL (Arabic): sideways scrollers run right-to-left, and browsers report scrollLeft as 0 → negative.
+   These helpers keep the maths in positive "distance from the start" and flip it back when scrolling. */
+const isRtl = (el) => getComputedStyle(el).direction === 'rtl';
+const scrollStart = (el) => Math.abs(el.scrollLeft);
+const scrollToStart = (el, distance, behavior = 'smooth') =>
+  el.scrollTo({ left: isRtl(el) ? -distance : distance, behavior });
+
 /**
  * Casbasics theme layer — behaviour for cb-* sections.
  * Loaded as a module after Horizon's import map (see layout/theme.liquid).
@@ -407,8 +414,8 @@ class CbHeroPanel extends HTMLElement {
       }
       if (!list) return;
       if (sideways()) {
-        const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
-        list.scrollTo({ left: atEnd ? 0 : list.scrollLeft + list.clientWidth, behavior: 'smooth' });
+        const atEnd = scrollStart(list) + list.clientWidth >= list.scrollWidth - 2;
+        scrollToStart(list, atEnd ? 0 : scrollStart(list) + list.clientWidth);
         return;
       }
       const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
@@ -421,7 +428,10 @@ class CbHeroPanel extends HTMLElement {
       const update = () => {
         if (!sideways()) return;
         rail.style.width = `${(list.clientWidth / list.scrollWidth) * 100}%`;
-        rail.style.left = `${(list.scrollLeft / list.scrollWidth) * 100}%`;
+        const offset = `${(scrollStart(list) / list.scrollWidth) * 100}%`;
+        const rtl = isRtl(list);
+        rail.style.left = rtl ? 'auto' : offset;
+        rail.style.right = rtl ? offset : 'auto';
       };
       list.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
@@ -941,14 +951,14 @@ class CbProduct extends HTMLElement {
   }
 
   index() {
-    return Math.round(this.track.scrollLeft / Math.max(1, this.track.clientWidth));
+    return Math.round(scrollStart(this.track) / Math.max(1, this.track.clientWidth));
   }
 
   goTo(index) {
     const count = this.slides.length;
     if (!count) return;
     const target = (index + count) % count;
-    this.track.scrollTo({ left: target * this.track.clientWidth, behavior: 'smooth' });
+    scrollToStart(this.track, target * this.track.clientWidth);
     this.markThumb(target);
   }
 
@@ -1117,12 +1127,12 @@ class CbProduct extends HTMLElement {
     if (!track) return;
     const dots = [...this.querySelectorAll('[data-upsell-dot]')];
     const slides = [...track.querySelectorAll('[data-upsell-slide]')];
-    const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
+    const step = () => (slides[1] ? Math.abs(slides[1].offsetLeft - slides[0].offsetLeft) : track.clientWidth);
     dots.forEach((dot) =>
-      dot.addEventListener('click', () => track.scrollTo({ left: Number(dot.dataset.upsellDot) * step(), behavior: 'smooth' }))
+      dot.addEventListener('click', () => scrollToStart(track, Number(dot.dataset.upsellDot) * step()))
     );
     track.addEventListener('scroll', () => {
-      const current = Math.round(track.scrollLeft / Math.max(1, step()));
+      const current = Math.round(scrollStart(track) / Math.max(1, step()));
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
     }, { passive: true });
 
