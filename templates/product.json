@@ -70,9 +70,20 @@
         "trust_link": "shopify://pages/cas-family-reviews",
         "sheila_text": "",
         "sheila_type": "",
+        "available_lengths": "52,54,56,58,60,62",
         "size_chart_page": "abaya-size-chart",
         "size_guide_label": "",
         "floating_label": "",
+        "show_delivery_steps": true,
+        "delivery_step_1_icon": "bag",
+        "delivery_step_1_title": "Order Placed",
+        "delivery_step_1_sub": "Day 1",
+        "delivery_step_2_icon": "truck",
+        "delivery_step_2_title": "Order Dispatched",
+        "delivery_step_2_sub": "Within 1-2 days",
+        "delivery_step_3_icon": "house",
+        "delivery_step_3_title": "Order Delivered",
+        "delivery_step_3_sub": "2-3 days",
         "rtw_title": "Ready to wear",
         "rtw_text": "Already made, and sent to you once you order",
         "show_fields": false,
@@ -166,6 +177,7 @@
       ],
       "settings": {
         "columns": 3,
+        "autoplay": true,
         "show_google_icon": true,
         "show_images": true,
         "star_color": "#f59e0b",
@@ -179,13 +191,6 @@
     "comparison": {
       "type": "cb-comparison",
       "blocks": {
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "us": "Made to your measurements, at no extra cost",
-            "them": "Customisation charged as an extra"
-          }
-        },
         "row_2": {
           "type": "row",
           "settings": {
@@ -231,7 +236,6 @@
         }
       },
       "block_order": [
-        "row_1",
         "row_2",
         "row_3",
         "row_4",
