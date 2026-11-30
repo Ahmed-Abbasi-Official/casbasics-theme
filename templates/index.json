@@ -1920,6 +1920,7 @@
         "testimonial_WtDEAY": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Hessa A.",
             "rating": 5,
             "date": "11 days ago",
@@ -1929,6 +1930,8 @@
         "testimonial_KMkHc7": {
           "type": "testimonial",
           "settings": {
+            "image": "shopify://shop_images/4_3b52e018-834b-459d-bc10-4dfa954075ca.jpg",
+            "image_url": "",
             "author": "Hessa A.",
             "rating": 5,
             "date": "11 days ago",
@@ -1938,6 +1941,7 @@
         "testimonial_1": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Hessa A.",
             "rating": 5,
             "date": "11 days ago",
@@ -1947,6 +1951,7 @@
         "testimonial_2": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Sarah S.",
             "rating": 5,
             "date": "2 weeks ago",
@@ -1956,6 +1961,7 @@
         "testimonial_3": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Maha O.",
             "rating": 5,
             "date": "a month ago",
@@ -1965,6 +1971,7 @@
         "testimonial_4": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Analyn R.",
             "rating": 5,
             "date": "a month ago",
@@ -1974,6 +1981,7 @@
         "testimonial_5": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Aylin C.",
             "rating": 5,
             "date": "2 months ago",
@@ -1983,6 +1991,7 @@
         "testimonial_6": {
           "type": "testimonial",
           "settings": {
+            "image_url": "",
             "author": "Fatima A.",
             "rating": 5,
             "date": "2 months ago",
@@ -2004,6 +2013,7 @@
         "columns": 3,
         "autoplay": true,
         "show_google_icon": true,
+        "show_images": true,
         "star_color": "#f59e0b",
         "card_background": "#ffffff",
         "background_color": "",
