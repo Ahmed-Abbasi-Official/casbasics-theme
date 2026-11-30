@@ -11447,3 +11447,22 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
     padding-right: 6px;
   }
 }
+
+[dir='rtl'] .cb-locations__info {
+  min-width: 0;
+  text-align: right;
+}
+
+[dir='rtl'] .cb-locations__button {
+  text-align: right;
+}
+
+@media screen and (min-width: 750px) {
+  [dir='rtl'] .cb-locations-section--slider .cb-locations__info {
+    padding: 0 0 25px 60px;
+  }
+}
+
+[dir='rtl'] .cb-locations__arrows svg {
+  transform: scaleX(-1);
+}
