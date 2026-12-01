@@ -331,6 +331,21 @@
         "padding_bottom": 48
       }
     },
+    "press": {
+      "type": "cb-press",
+      "settings": {
+        "heading": "Featured in",
+        "autoplay": 6,
+        "logo_height": 36,
+        "layout": "band",
+        "rounded": false,
+        "box_color": "rgba(0,0,0,0)",
+        "background_color": "#e7e4e1",
+        "text_color": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
     "tiles_fabric": {
       "type": "cb-collection-tiles",
       "blocks": {
@@ -1813,7 +1828,7 @@
         "button_0013": {
           "type": "button",
           "settings": {
-            "label": "WhatsApp CAS Office: +971561736901",
+            "label": "WhatsApp Saif Abaya Office: +971561736901",
             "link": "https://wa.me/971585959872",
             "style": "outline",
             "size": "large",
@@ -1936,6 +1951,7 @@
       ],
       "settings": {
         "columns": 3,
+        "autoplay": true,
         "show_google_icon": true,
         "show_images": true,
         "star_color": "#f59e0b",
@@ -2225,21 +2241,6 @@
         "rows_mobile": 1,
         "mobile_carousel": false,
         "background_color": "",
-        "text_color": "",
-        "padding_top": 60,
-        "padding_bottom": 60
-      }
-    },
-    "press": {
-      "type": "cb-press",
-      "settings": {
-        "heading": "Featured in",
-        "autoplay": 6,
-        "logo_height": 36,
-        "layout": "band",
-        "rounded": false,
-        "box_color": "rgba(0,0,0,0)",
-        "background_color": "#e7e4e1",
         "text_color": "",
         "padding_top": 60,
         "padding_bottom": 60
