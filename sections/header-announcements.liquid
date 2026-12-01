@@ -12,44 +12,63 @@
     assign sep = section.settings.separator | default: '✦'
   -%}
 
-  {%- capture marquee_items -%}
-    {%- for block in section.blocks -%}
-      {%- if block.settings.text != blank -%}
-        <span class="cb-marquee-bar__item" {{ block.shopify_attributes }}>
-          {%- if block.settings.link != blank -%}
-            <a class="cb-marquee-bar__link" href="{{ block.settings.link }}">{{ block.settings.text }}</a>
-          {%- else -%}
-            <span>{{ block.settings.text }}</span>
+  {%- if section.settings.enable_marquee -%}
+    {%- capture marquee_items -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.text != blank -%}
+          <span class="cb-marquee-bar__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a class="cb-marquee-bar__link" href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+            {%- else -%}
+              <span>{{ block.settings.text }}</span>
+            {%- endif -%}
+          </span>
+          {%- if section.settings.show_separator -%}
+            <span class="cb-marquee-bar__sep" aria-hidden="true">{{ sep | escape }}</span>
           {%- endif -%}
-        </span>
-        {%- if section.settings.show_separator -%}
-          <span class="cb-marquee-bar__sep" aria-hidden="true">{{ sep | escape }}</span>
         {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endcapture -%}
+      {%- endfor -%}
+    {%- endcapture -%}
 
-  {%- if marquee_items != blank -%}
-    <aside
-      class="announcement-bar cb-marquee-bar{% if section.settings.uppercase %} cb-marquee-bar--upper{% endif %}"
-      aria-label="Announcement"
-      style="--cb-ab-bg: {{ bg_color }}; --cb-ab-fg: {{ fg_color }}; --cb-ab-speed: {{ duration }}; --border-bottom-width: {{ section.settings.divider_width | default: 0 }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
-    >
-      <div class="cb-marquee-bar__viewport">
-        <div class="cb-marquee-bar__track">
-          <div class="cb-marquee-bar__group">
-            {%- for r in (1..4) -%}
-              {{ marquee_items }}
-            {%- endfor -%}
-          </div>
-          <div class="cb-marquee-bar__group" aria-hidden="true">
-            {%- for r in (1..4) -%}
-              {{ marquee_items }}
-            {%- endfor -%}
+    {%- if marquee_items != blank -%}
+      <aside
+        class="announcement-bar cb-marquee-bar{% if section.settings.uppercase %} cb-marquee-bar--upper{% endif %}"
+        aria-label="Announcement"
+        style="--cb-ab-bg: {{ bg_color }}; --cb-ab-fg: {{ fg_color }}; --cb-ab-speed: {{ duration }}; --border-bottom-width: {{ section.settings.divider_width | default: 0 }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
+      >
+        <div class="cb-marquee-bar__viewport">
+          <div class="cb-marquee-bar__track">
+            <div class="cb-marquee-bar__group">
+              {%- for r in (1..4) -%}
+                {{ marquee_items }}
+              {%- endfor -%}
+            </div>
+            <div class="cb-marquee-bar__group" aria-hidden="true">
+              {%- for r in (1..4) -%}
+                {{ marquee_items }}
+              {%- endfor -%}
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    {%- endif -%}
+  {%- else -%}
+    {%- assign first_block = section.blocks.first -%}
+    {%- if first_block.settings.text != blank -%}
+      <aside
+        class="announcement-bar cb-marquee-bar cb-marquee-bar--static{% if section.settings.uppercase %} cb-marquee-bar--upper{% endif %}"
+        aria-label="Announcement"
+        style="--cb-ab-bg: {{ bg_color }}; --cb-ab-fg: {{ fg_color }}; --border-bottom-width: {{ section.settings.divider_width | default: 0 }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
+      >
+        <div class="cb-marquee-bar__static-inner" {{ first_block.shopify_attributes }}>
+          {%- if first_block.settings.link != blank -%}
+            <a class="cb-marquee-bar__link" href="{{ first_block.settings.link }}">{{ first_block.settings.text }}</a>
+          {%- else -%}
+            <span>{{ first_block.settings.text }}</span>
+          {%- endif -%}
+        </div>
+      </aside>
+    {%- endif -%}
   {%- endif -%}
 {%- endif -%}
 
@@ -59,6 +78,7 @@
     min-height: 48px;
     display: flex;
     align-items: center;
+    justify-content: center;
     background-color: var(--cb-ab-bg, #0b0b0b);
     color: var(--cb-ab-fg, #ffffff);
     border-block-end: var(--border-bottom-width, 0px) solid var(--color-border, transparent);
@@ -68,6 +88,16 @@
     font-weight: 500;
     letter-spacing: 0.06em;
     line-height: 1.25;
+  }
+
+  .cb-marquee-bar--static {
+    padding: 8px 16px;
+    text-align: center;
+  }
+
+  .cb-marquee-bar__static-inner {
+    width: 100%;
+    text-align: center;
   }
 
   .cb-marquee-bar--upper {
@@ -202,6 +232,12 @@
       "id": "show_bar",
       "label": "Show announcement bar",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_marquee",
+      "label": "Enable scrolling marquee",
+      "default": false
     },
     {
       "type": "select",
