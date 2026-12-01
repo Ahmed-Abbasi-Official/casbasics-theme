@@ -19,6 +19,10 @@
         <span class="cb-subheading">{{ section.settings.heading }}</span>
       {%- endif -%}
 
+      {%- if section.settings.description != blank -%}
+        <div class="cb-press__quote cb-press__description">{{ section.settings.description }}</div>
+      {%- endif -%}
+
       <div class="cb-press__slides" aria-live="polite">
         {%- for block in section.blocks -%}
           <figure
@@ -107,6 +111,7 @@
   ],
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Featured in" },
+    { "type": "richtext", "id": "description", "label": "Description" },
     { "type": "range", "id": "autoplay", "label": "Autoplay (seconds, 0 = off)", "min": 0, "max": 12, "step": 1, "default": 6 },
     { "type": "range", "id": "logo_height", "label": "Logo height", "min": 16, "max": 64, "step": 2, "unit": "px", "default": 32 },
     {
