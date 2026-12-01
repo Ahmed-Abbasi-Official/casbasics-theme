@@ -335,6 +335,7 @@
       "type": "cb-press",
       "settings": {
         "heading": "Featured in",
+        "description": "<p>Saif Abaya has earned its reputation through its distinctive design style as well as its dedication to ethical and responsible practices.</p>",
         "autoplay": 6,
         "logo_height": 36,
         "layout": "band",
