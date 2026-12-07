@@ -17,7 +17,8 @@
         "announcement_1": {
           "type": "announcement",
           "settings": {
-            "text": "Free Delivery all over UAE"
+            "text": "Loved by over 6,000+ customers since 2020",
+            "link": ""
           }
         }
       },
@@ -26,13 +27,15 @@
       ],
       "settings": {
         "show_bar": true,
+        "enable_marquee": false,
         "marquee_speed": "medium",
         "show_separator": true,
         "separator": "✦",
         "uppercase": false,
         "background_color": "#0b0b0b",
         "text_color": "#ffffff",
-        "divider_width": 0
+        "divider_width": 0,
+        "divider_color": ""
       }
     },
     "header_section": {
