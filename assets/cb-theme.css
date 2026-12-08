@@ -11376,3 +11376,38 @@ html.cb-loader-on:not(.page-loading) .cb-loader {
   }
 }
 
+
+/* --- Color Swatch Pills (no 70px squeeze, actual color dot + clean border on active) --- */
+.cb-pdp__values--colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cb-pdp__value--color {
+  width: auto;
+  min-width: 70px;
+  height: 40px;
+  padding: 0 14px;
+  gap: 8px;
+  white-space: nowrap;
+  background: #e4e0d8;
+  color: #0b0b0b;
+  border: 1.5px solid transparent;
+}
+
+.cb-pdp__value-input:checked + .cb-pdp__value--color {
+  background: #ffffff;
+  color: #0b0b0b;
+  border-color: #0b0b0b;
+  font-weight: 500;
+}
+
+.cb-pdp__swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cb-swatch-bg, #cccccc);
+  border: 1px solid rgba(11, 11, 11, 0.22);
+  flex-shrink: 0;
+}

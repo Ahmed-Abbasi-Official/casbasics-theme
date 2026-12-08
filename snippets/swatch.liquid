@@ -23,6 +23,14 @@
     assign swatch_value = 'url(' | append: swatch_image_url | append: ')'
   elsif swatch.color
     assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+  elsif label != blank
+    capture fallback_hex
+      render 'cb-color-hex', color_name: label
+    endcapture
+    assign fallback_hex = fallback_hex | strip
+    if fallback_hex != blank
+      assign swatch_value = fallback_hex
+    endif
   endif
 
   case mode

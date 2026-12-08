@@ -94,6 +94,7 @@
             "id": {{ variant.id }},
             "options": {{ variant.options | json }},
             "available": {{ variant.available | json }},
+            "media_id": {{ variant.featured_media.id | default: 'null' }},
             "price": {{ v_sell | money | json }},
             "compare": {% if v_orig > v_sell and v_pct > 0 %}{{ v_orig | money | json }}{% else %}null{% endif %},
             "badge": {% if v_badge != '' %}{{ v_badge | json }}{% else %}null{% endif %}
@@ -108,7 +109,7 @@
         <div class="cb-pdp__slider" style="--cb-pdp-ratio: {{ 1.0 | divided_by: ratio | times: 100 }}%;">
           <div class="cb-pdp__track" data-gallery-track>
             {%- for media in product.media -%}
-              <div class="cb-pdp__slide" data-gallery-slide>
+              <div class="cb-pdp__slide" data-gallery-slide data-media-id="{{ media.id }}">
                 {%- assign media_alt = media.alt | default: product.title -%}
                 {%- if media.preview_image -%}
                   {{
@@ -234,7 +235,11 @@
                         </button>
                       {%- endif -%}
                     </div>
-                    <div class="cb-pdp__values{% if option_name_lower == 'size' or option.values.size == 1 %} cb-pdp__values--single{% endif %}">
+                    {%- assign is_color_opt = false -%}
+                    {%- if option_name_lower == 'color' or option_name_lower == 'colour' -%}
+                      {%- assign is_color_opt = true -%}
+                    {%- endif -%}
+                    <div class="cb-pdp__values{% if option_name_lower == 'size' or option.values.size == 1 %} cb-pdp__values--single{% elsif is_color_opt %} cb-pdp__values--colors{% endif %}">
                       {%- if option_name_lower == 'size' or option.values.size == 1 -%}
                         {%- assign input_id = section.id | append: '-' | append: option_index | append: '-0' -%}
                         {%- if option_name_lower == 'size' -%}
@@ -319,6 +324,41 @@
                             >
                             <label class="cb-pdp__value" for="{{ input_id }}">{{ value }}</label>
                           {%- endif -%}
+                        {%- endfor -%}
+                      {%- elsif is_color_opt -%}
+                        {%- for value in option.values -%}
+                          {%- assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
+                          {%- liquid
+                            assign swatch_bg = ''
+                            if value.swatch.image != blank
+                              assign swatch_img_url = value.swatch.image | image_url: width: 80
+                              assign swatch_bg = 'url(' | append: swatch_img_url | append: ') center/cover no-repeat'
+                            elsif value.swatch.color != blank
+                              assign swatch_bg = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+                            else
+                              capture swatch_hex
+                                render 'cb-color-hex', color_name: value
+                              endcapture
+                              assign swatch_bg = swatch_hex | strip
+                            endif
+                          -%}
+                          <input
+                            class="cb-pdp__value-input visually-hidden"
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="cb-option-{{ section.id }}-{{ option_index }}"
+                            value="{{ value | escape }}"
+                            {% if option.selected_value == value %}
+                              checked
+                            {% endif %}
+                            data-option-value
+                          >
+                          <label class="cb-pdp__value cb-pdp__value--color" for="{{ input_id }}">
+                            {%- if swatch_bg != blank -%}
+                              <span class="cb-pdp__swatch-dot" style="--cb-swatch-bg: {{ swatch_bg }};" aria-hidden="true"></span>
+                            {%- endif -%}
+                            <span>{{ value }}</span>
+                          </label>
                         {%- endfor -%}
                       {%- else -%}
                         {%- for value in option.values -%}

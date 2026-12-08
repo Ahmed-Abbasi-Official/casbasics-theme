@@ -297,6 +297,10 @@ class CbQuickAdd extends HTMLElement {
     }
 
     this.idInput.value = variant.id;
+    if (variant.media_id && this.slides?.length) {
+      const mediaIdx = this.slides.findIndex((slide) => slide.dataset.mediaId === String(variant.media_id));
+      if (mediaIdx !== -1) this.goTo(mediaIdx);
+    }
     this.setButton(variant.available, variant.available ? this.dataset.textAdd : this.dataset.textSoldOut);
   }
 
@@ -996,6 +1000,10 @@ class CbProduct extends HTMLElement {
     }
 
     this.idInput.value = variant.id;
+    if (variant.media_id && this.slides?.length) {
+      const mediaIdx = this.slides.findIndex((slide) => slide.dataset.mediaId === String(variant.media_id));
+      if (mediaIdx !== -1) this.goTo(mediaIdx);
+    }
     const price = this.querySelector('[data-price]');
     if (price) {
       const bdi = price.querySelector('bdi');

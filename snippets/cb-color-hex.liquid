@@ -1,0 +1,50 @@
+{%- doc -%}
+  Outputs a CSS color hex for common color names when no Shopify swatch metafield or variant image exists.
+  @param {string} color_name - Option value name (e.g. "Black", "Periwinkle Blue")
+{%- enddoc -%}
+{%- liquid
+  assign c = color_name | downcase | strip
+  assign hex = ''
+  if c contains 'black'
+    assign hex = '#111111'
+  elsif c contains 'periwinkle'
+    assign hex = '#6b7fd7'
+  elsif c contains 'white' or c contains 'ivory' or c contains 'off white'
+    assign hex = '#f8f7f4'
+  elsif c contains 'cream' or c contains 'beige' or c contains 'sand' or c contains 'nude' or c contains 'taupe'
+    assign hex = '#d9cbb8'
+  elsif c contains 'navy'
+    assign hex = '#1b2a4a'
+  elsif c contains 'indigo'
+    assign hex = '#313866'
+  elsif c contains 'sky' or c contains 'ice blue' or c contains 'light blue'
+    assign hex = '#8ecae6'
+  elsif c contains 'blue' or c contains 'sapphire' or c contains 'cobalt'
+    assign hex = '#2b5c8f'
+  elsif c contains 'turquoise' or c contains 'teal'
+    assign hex = '#2a9d8f'
+  elsif c contains 'olive' or c contains 'sage'
+    assign hex = '#6b705c'
+  elsif c contains 'emerald' or c contains 'green' or c contains 'mint'
+    assign hex = '#2d5a3c'
+  elsif c contains 'burgundy' or c contains 'maroon' or c contains 'wine' or c contains 'crimson'
+    assign hex = '#5e0f18'
+  elsif c contains 'red' or c contains 'coral'
+    assign hex = '#b91c1c'
+  elsif c contains 'orange' or c contains 'rust' or c contains 'terracotta'
+    assign hex = '#c25929'
+  elsif c contains 'lilac' or c contains 'lavender' or c contains 'violet'
+    assign hex = '#9d79bc'
+  elsif c contains 'purple' or c contains 'plum' or c contains 'grape'
+    assign hex = '#5b2a6e'
+  elsif c contains 'pink' or c contains 'rose' or c contains 'blush' or c contains 'mauve'
+    assign hex = '#d98ca3'
+  elsif c contains 'cocoa' or c contains 'chocolate' or c contains 'brown' or c contains 'espresso' or c contains 'mocha'
+    assign hex = '#5c4033'
+  elsif c contains 'silver' or c contains 'grey' or c contains 'gray' or c contains 'charcoal'
+    assign hex = '#7a7d80'
+  elsif c contains 'gold' or c contains 'yellow' or c contains 'mustard'
+    assign hex = '#d4a338'
+  endif
+  echo hex
+-%}
