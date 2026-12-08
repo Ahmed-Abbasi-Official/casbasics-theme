@@ -34,6 +34,13 @@
       <link
         rel="icon"
         type="image/png"
+        sizes="192x192"
+        href="{{ settings.favicon | image_url: width: 192, height: 192 }}"
+      >
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="32x32"
         href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
       >
       <link
@@ -42,6 +49,7 @@
         href="{{ settings.favicon | image_url: width: 180, height: 180 }}"
       >
     {%- else -%}
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'android-chrome-192x192.png' | asset_url }}">
       <link rel="apple-touch-icon" sizes="180x180" href="{{ 'apple-touch-icon.png' | asset_url }}">
       <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32x32.png' | asset_url }}">
       <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicon-16x16.png' | asset_url }}">
